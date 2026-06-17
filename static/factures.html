@@ -1,0 +1,269 @@
+ <!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>MECANICA   /    Garage</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/factures.css') }}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* Header principal en haut de page */
+.top-header {
+    display: flex !important;
+    align-items: center !important;
+    background: #1e272e !important;
+    color: white !important;
+    padding: 30px 40px !important;
+    width: 100% !important;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1) !important;
+    z-index: 1000 !important;
+}
+
+.header-logo {
+    height: 180px !important;
+    width: auto !important;
+    margin-right: 40px !important;
+}
+
+.header-title {
+    font-size: 44px !important;
+    margin: 0 !important;
+    color: white !important;
+    flex: 1 !important;
+}
+
+.logout-btn {
+    background: #e84118 !important;
+    color: white !important;
+    padding: 10px 20px !important;
+    border-radius: 6px !important;
+    text-decoration: none !important;
+    font-weight: bold !important;
+    font-size: 14px !important;
+}
+
+.logout-btn:hover {
+    background: #c23616 !important;
+}
+
+/* Layout principal */
+.layout {
+    display: grid !important;
+    grid-template-columns: 200px 1fr !important;
+    min-height: calc(100vh - 80px) !important;
+}
+
+.sidebar {
+    background: #1e272e !important;
+    color: white !important;
+    padding: 15px !important;
+}
+
+.sidebar .logo {
+    font-size: 18px !important;
+    font-weight: bold !important;
+    margin-bottom: 25px !important;
+    color: #b08d57 !important;
+    text-align: center !important;
+}
+
+.sidebar nav {
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+.sidebar nav a {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 12px 15px !important;
+    margin-bottom: 8px !important;
+    border-radius: 8px !important;
+    text-decoration: none !important;
+    color: white !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    transition: all 0.3s ease !important;
+    cursor: pointer !important;
+}
+
+.sidebar nav a:hover {
+    background: #2c3e50 !important;
+    transform: translateX(5px) !important;
+}
+
+.sidebar nav a.active {
+    background: #b08d57 !important;
+    color: white !important;
+    font-weight: bold !important;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Header Principal Fixe -->
+<div class="top-header">
+    <img src="{{ url_for('static', filename='img/logo.png') }}" class="header-logo">
+    <h1 class="header-title">MECÁNICA / Taller – Gestión</h1>
+    <a href="/logout" class="logout-btn">Cerrar sesión</a>
+</div>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+    <div class="logo">
+        <div style="color: white; font-size: 18px; font-weight: 700; margin-bottom: 12px; text-align: center; letter-spacing: 1px; text-transform: uppercase; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">Bienvenido</div>
+        <div style="display:flex; justify-content:center; margin-top:10px;">
+            <div style="background:white; border:2px solid #b08d57; border-radius:8px; padding:6px; box-shadow:0 2px 8px rgba(0,0,0,0.3);">
+                <img src="{{ url_for('static', filename='img/barcode.png') }}" style="width:70px; height:70px; display:block;">
+            </div>
+        </div>
+    </div>
+    <nav>
+        <a href="{{ url_for('home') }}" class="home-btn">📊 Panel</a>
+        <a href="{{ url_for('mecanique') }}" class="home-btn">🔧 Mecánica</a>
+        <a href="{{ url_for('lavage') }}" class="home-btn">🚗 Lavado</a>
+        <a href="{{ url_for('magasin') }}" class="home-btn">🏪 Tienda</a>
+        <a href="{{ url_for('analytique') }}" class="home-btn">📈 Analítica</a>
+        <a href="{{ url_for('factures') }}" class="home-btn active">📄 Facturación</a>
+    </nav>
+
+</aside>
+
+<main>
+    <header>
+        <h1>Facturación y Hacienda</h1>
+        <a href="{{ url_for('home') }}" class="btn-home" style="padding:10px 20px; background:#3498db; color:white; text-decoration:none; border-radius:5px;">Volver al inicio</a>
+    </header>
+
+    <div class="stats-grid">
+        <div class="stat-box">
+            <i class="fa-solid fa-file-invoice"></i>
+            <p>Total facturas</p>
+            <b>{{ factures|length }}</b>
+        </div>
+
+        <div class="stat-box">
+            <i class="fa-solid fa-wrench"></i>
+            <p>Facturas Mecánica</p>
+            <b>{{ factures|selectattr("type", "equalto", "Mecanique")|list|length }}</b>
+        </div>
+
+        <div class="stat-box">
+            <i class="fa-solid fa-car"></i>
+            <p>Facturas Lavado</p>
+            <b>{{ factures|selectattr("type", "equalto", "Lavage")|list|length }}</b>
+        </div>
+
+        <div class="stat-box">
+            <i class="fa-solid fa-warehouse"></i>
+            <p>Facturas Tienda</p>
+            <b>{{ factures|selectattr("type", "equalto", "Magasin")|list|length }}</b>
+        </div>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="showTab('tous')">Todas las facturas</button>
+        <button class="tab-btn" onclick="showTab('mecanique')">Mecánica</button>
+        <button class="tab-btn" onclick="showTab('lavage')">Lavado</button>
+        <button class="tab-btn" onclick="showTab('magasin')">Tienda</button>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>N°</th>
+                    <th>Fecha</th>
+                    <th>Cliente</th>
+                    <th>Tipo</th>
+                    <th>Total</th>
+                    <th>Estado</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+            <tbody id="facturesBody">
+                {% if factures %}
+                {% for f in factures %}
+                <tr data-type="{{ f.type }}">
+                    <td>{{ f.numero }}</td>
+                    <td>{{ f.date }}</td>
+                    <td>{{ f.client }}</td>
+                    <td><span class="type-badge type-{{ f.type|lower }}">{% if f.type == 'Mecanique' %}Mecánica{% elif f.type == 'Lavage' %}Lavado{% elif f.type == 'Magasin' %}Tienda{% else %}{{ f.type }}{% endif %}</span></td>
+                    <td>{{ "%.2f"|format(f.total) }} €</td>
+                    <td>
+                        {% if f.envoye %}
+                            <span class="status-ok">Enviado</span>
+                        {% else %}
+                            <span class="status-no">No enviado</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <button class="btn-view" onclick="viewFacture({{ f.id }})"><i class="fa-solid fa-eye"></i></button>
+                        <button class="btn-delete" onclick="deleteFacture({{ f.id }})"><i class="fa-solid fa-trash"></i></button>
+                    </td>
+                </tr>
+                {% endfor %}
+                {% else %}
+                <tr>
+                    <td colspan="7" style="color:#999">Ninguna factura registrada</td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</main>
+
+</div>
+
+<script>
+function showTab(type) {
+    const rows = document.querySelectorAll('#facturesBody tr[data-type]');
+    const buttons = document.querySelectorAll('.tab-btn');
+    
+    buttons.forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+    
+    if(type === 'tous') {
+        rows.forEach(row => row.style.display = '');
+    } else {
+        rows.forEach(row => {
+            const rowType = row.getAttribute('data-type').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            if(rowType === type) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    }
+}
+
+function viewFacture(id) {
+    window.location.href = '/view_facture/' + id + '?back=/factures';
+}
+
+function deleteFacture(id) {
+    if(confirm('¿Está seguro de que desea eliminar esta factura?')) {
+        fetch('/delete_facture/' + id, {
+            method: 'DELETE'
+        })
+        .then(response => response.json())
+        .then(result => {
+            if(result.success) {
+                alert('¡Factura eliminada con éxito!');
+                location.reload();
+            }
+        })
+        .catch(error => {
+            alert('Error al eliminar');
+            console.error(error);
+        });
+    }
+}
+</script>
+
+</body>
+</html>

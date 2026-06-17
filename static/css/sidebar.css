@@ -1,0 +1,100 @@
+.sidebar {
+    background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+    color: white;
+    padding: 30px 20px;
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    overflow-y: auto;
+    z-index: 100;
+    box-shadow: 4px 0 15px rgba(0,0,0,0.3);
+}
+
+.sidebar .logo {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 40px;
+    text-align: center;
+    color: #f39c12;
+    padding: 15px;
+    background: rgba(243,156,18,0.1);
+    border-radius: 12px;
+    border: 2px solid #f39c12;
+    line-height: 1.4;
+}
+
+.sidebar .logo small {
+    display: block;
+    font-size: 14px;
+    color: #bdc3c7;
+    margin-top: 5px;
+    font-weight: normal;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar nav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    margin-bottom: 0;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #ecf0f1;
+    font-size: 15px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.sidebar nav a::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 4px;
+    background: #f39c12;
+    transform: scaleY(0);
+    transition: transform 0.3s ease;
+}
+
+.sidebar nav a:hover {
+    background: rgba(52,152,219,0.15);
+    transform: translateX(5px);
+    color: #3498db;
+}
+
+.sidebar nav a:hover::before {
+    transform: scaleY(1);
+}
+
+.sidebar nav a.active {
+    background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(243,156,18,0.4);
+}
+
+.sidebar nav a.active::before {
+    display: none;
+}
+
+.home-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.layout {
+    margin-left: 250px;
+}

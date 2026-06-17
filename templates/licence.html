@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Licence - Mécánica</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #1e272e 0%, #2c3e50 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.container {
+    background: white;
+    padding: 50px 60px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    text-align: center;
+    max-width: 480px;
+    width: 100%;
+}
+.logo { font-size: 60px; margin-bottom: 15px; }
+h1 { font-size: 26px; color: #1e272e; margin-bottom: 8px; }
+.subtitle { color: #666; font-size: 15px; margin-bottom: 30px; }
+.trial-badge {
+    background: {% if active %}#e8f5e9{% elif jours_restants > 0 %}#fff3e0{% else %}#ffebee{% endif %};
+    border: 2px solid {% if active %}#4caf50{% elif jours_restants > 0 %}#ff9800{% else %}#f44336{% endif %};
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 30px;
+}
+.trial-badge .days {
+    font-size: 48px;
+    font-weight: bold;
+    color: {% if active %}#4caf50{% elif jours_restants > 0 %}#ff9800{% else %}#f44336{% endif %};
+}
+.trial-badge .label {
+    font-size: 14px;
+    color: #666;
+    margin-top: 5px;
+}
+.form-group { margin-bottom: 20px; text-align: left; }
+.form-group label { display: block; font-size: 14px; color: #555; margin-bottom: 6px; font-weight: 600; }
+.form-group input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    letter-spacing: 2px;
+    text-align: center;
+    outline: none;
+    transition: border-color 0.3s;
+}
+.form-group input:focus { border-color: #b08d57; }
+.btn-activate {
+    width: 100%;
+    padding: 15px;
+    background: #b08d57;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+.btn-activate:hover { background: #9a7a48; }
+.btn-home {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 30px;
+    background: #1e272e;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 15px;
+}
+.error {
+    background: #ffebee;
+    color: #c62828;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    border-left: 4px solid #f44336;
+}
+.success-icon { font-size: 50px; margin-bottom: 10px; }
+.contact {
+    margin-top: 25px;
+    font-size: 13px;
+    color: #999;
+}
+.contact a { color: #b08d57; text-decoration: none; font-weight: bold; }
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="logo">🔑</div>
+    <h1>Mécánica Rápida</h1>
+    <p class="subtitle">Gestión Garaje — Activación de licencia</p>
+
+    {% if active %}
+        <div class="success-icon">✅</div>
+        <h2 style="color:#4caf50; margin-bottom:10px;">Licencia activada</h2>
+        <p style="color:#666; margin-bottom:20px;">Su aplicación está completamente desbloqueada.</p>
+        <a href="/home" class="btn-home">Acceder a la aplicación</a>
+    {% else %}
+        <div class="trial-badge">
+            {% if jours_restants > 0 %}
+                <div class="days">{{ jours_restants }}</div>
+                <div class="label">día{{ 's' if jours_restants > 1 else '' }} restante{{ 's' if jours_restants > 1 else '' }} en el período de prueba</div>
+            {% else %}
+                <div class="days">⛔</div>
+                <div class="label">Período de prueba expirado</div>
+            {% endif %}
+        </div>
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST" action="/activate_licence">
+            <div class="form-group">
+                <label>Ingrese su clave de licencia</label>
+                <input type="text" name="key" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off">
+            </div>
+            <button type="submit" class="btn-activate">Activar la licencia</button>
+        </form>
+
+        {% if jours_restants > 0 %}
+            <a href="/home" class="btn-home">Continuar prueba ({{ jours_restants }}j)</a>
+        {% endif %}
+
+        <div class="contact">
+            Para obtener una clave, contacte a su revendedor.
+        </div>
+    {% endif %}
+</div>
+</body>
+</html>

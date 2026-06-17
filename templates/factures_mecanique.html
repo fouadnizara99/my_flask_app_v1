@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>MECANICA     /  Garage</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+   
+
+
+<header>
+    <img src="{{ url_for('static', filename='img/logo.png') }}" class="logo">
+    <h1>MECÁNICA / Taller – Gestión</h1>
+    <a href="/logout" class="logout">Cerrar sesión</a>
+</header>
+
+
+ </body>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>factures</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/lavage.css') }}">
+<script defer src="{{ url_for('static', filename='js/lavage.js') }}"></script>
+</head>
+
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+    <div class="logo">         <br><small>      </small><div>
+    <nav>
+        <a><a href="{{ url_for('home') }}" class="home-btn"> Panel</a>
+        <a><a href="{{ url_for('mecanique') }}" class="home-btn"> Mecánica</a>
+        <a><a href="{{ url_for('lavage') }}" class="home-btn"> Lavado</a>
+        <a><a href="{{ url_for('magasin') }}" class="home-btn">Tienda</a>
+        <a class="active"><a href="{{ url_for('analytique') }}" class="home-btn"> Analítica</a>
+        <a><a href="{{ url_for('factures') }}" class="home-btn"> Facturación</a>
+    </nav>
+</aside>
+
+
+<!-- MAIN -->
+<main><header>
+    <h1>Analítica y gráficas</h1>
+    <button class="save">💾   Guardar </button>
+    </header>
+    <div class="facturation-container">
+
+  <div class="fact-header">
+    <div>
+      <h2>Facturación y Hacienda</h2>
+      <p>Historial completo y conformidad fiscal</p>
+    </div>
+
+    <button class="export-btn">
+      ⬇️ Exportar Informe
+    </button>
+  </div>
+
+  <div class="fact-table">
+    <table>
+      <thead>
+        <tr>
+          <th>N° FACTURA</th>
+          <th>CLIENTE / VEHÍCULO</th>
+          <th>TIPO</th>
+          <th>IMPORTE IVA INC.</th>
+          <th>ESTADO HACIENDA</th>
+          <th>ACCIÓN</th>
+        </tr>
+      </thead>
+      <tbody id="factureBody">
+        <!-- dynamique -->
+      </tbody>
+    </table>
+
+    <div id="emptyMessage" class="empty">
+      Ninguna factura registrada
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>MECÁNICA - Analítica</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/analytique.css') }}">
+<style>
+/* Header principal en haut de page */
+.top-header {
+    display: flex !important;
+    align-items: center !important;
+    background: #1e272e !important;
+    color: white !important;
+    padding: 30px 40px !important;
+    width: 100% !important;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1) !important;
+    z-index: 1000 !important;
+}
+
+.header-logo {
+    height: 180px !important;
+    width: auto !important;
+    margin-right: 40px !important;
+}
+
+.header-title {
+    font-size: 44px !important;
+    margin: 0 !important;
+    color: white !important;
+    flex: 1 !important;
+}
+
+.logout-btn {
+    background: #e84118 !important;
+    color: white !important;
+    padding: 10px 20px !important;
+    border-radius: 6px !important;
+    text-decoration: none !important;
+    font-weight: bold !important;
+    font-size: 14px !important;
+}
+
+.logout-btn:hover {
+    background: #c23616 !important;
+}
+
+/* Layout principal */
+.layout {
+    display: grid !important;
+    grid-template-columns: 200px 1fr !important;
+    min-height: calc(100vh - 80px) !important;
+}
+
+.sidebar {
+    background: #1e272e !important;
+    color: white !important;
+    padding: 15px !important;
+}
+
+.sidebar .logo {
+    font-size: 18px !important;
+    font-weight: bold !important;
+    margin-bottom: 25px !important;
+    color: #b08d57 !important;
+    text-align: center !important;
+}
+
+.sidebar nav {
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+.sidebar nav a {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 12px 15px !important;
+    margin-bottom: 8px !important;
+    border-radius: 8px !important;
+    text-decoration: none !important;
+    color: white !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    transition: all 0.3s ease !important;
+    cursor: pointer !important;
+}
+
+.sidebar nav a:hover {
+    background: #2c3e50 !important;
+    transform: translateX(5px) !important;
+}
+
+.sidebar nav a.active {
+    background: #b08d57 !important;
+    color: white !important;
+    font-weight: bold !important;
+}
+
+main {
+    padding: 30px;
+    background: #f5f5f5;
+    overflow-y: auto;
+}
+
+.analytics-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 40px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.analytics-header h1 {
+    font-size: 36px;
+    margin: 0 0 10px 0;
+}
+
+.analytics-header p {
+    font-size: 18px;
+    opacity: 0.95;
+    margin: 0;
+}
+
+.content-section {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+.content-section h2 {
+    color: #667eea;
+    font-size: 28px;
+    margin: 0 0 20px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.content-section h3 {
+    color: #333;
+    font-size: 22px;
+    margin: 25px 0 15px 0;
+}
+
+.content-section p, .content-section li {
+    color: #555;
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+.content-section ul {
+    margin: 15px 0;
+    padding-left: 25px;
+}
+
+.content-section li {
+    margin-bottom: 10px;
+}
+
+.objectives-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.objective-card {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 4px solid #667eea;
+}
+
+.objective-card h4 {
+    color: #667eea;
+    font-size: 18px;
+    margin: 0 0 10px 0;
+}
+
+.indicators-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.indicator-box {
+    background: #f8f9fa;
+    padding: 25px;
+    border-radius: 10px;
+    border: 2px solid #e0e0e0;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.indicator-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.indicator-box h4 {
+    color: #667eea;
+    font-size: 20px;
+    margin: 0 0 10px 0;
+}
+
+.indicator-type {
+    background: #667eea;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+.advantages-list {
+    background: #e8f5e9;
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 4px solid #4caf50;
+}
+
+.advantages-list li {
+    color: #2e7d32;
+    font-weight: 500;
+}
+
+.conclusion-box {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 18px;
+    line-height: 1.8;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Header Principal Fixe -->
+<div class="top-header">
+    <img src="{{ url_for('static', filename='img/logo.png') }}" class="header-logo">
+    <h1 class="header-title">MECÁNICA / Taller – Gestión</h1>
+    <a href="/logout" class="logout-btn">Cerrar Sesión</a>
+</div>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+    <div class="logo">
+        <div style="color: white; font-size: 18px; font-weight: 700; margin-bottom: 12px; text-align: center; letter-spacing: 1px; text-transform: uppercase; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">Bienvenido</div>
+        <div style="display:flex; justify-content:center; margin-top:10px;">
+            <div style="background:white; border:2px solid #b08d57; border-radius:8px; padding:6px; box-shadow:0 2px 8px rgba(0,0,0,0.3);">
+                <img src="{{ url_for('static', filename='img/barcode.png') }}" style="width:70px; height:70px; display:block;">
+            </div>
+        </div>
+    </div>
+    <nav>
+        <a href="{{ url_for('home') }}" class="home-btn">📊 Panel</a>
+        <a href="{{ url_for('mecanique') }}" class="home-btn">🔧 Mecánica</a>
+        <a href="{{ url_for('lavage') }}" class="home-btn">🚗 Lavado</a>
+        <a href="{{ url_for('magasin') }}" class="home-btn">🏪 Tienda</a>
+        <a href="{{ url_for('analytique') }}" class="home-btn active">📈 Analítica</a>
+        <a href="{{ url_for('factures') }}" class="home-btn">📄 Facturación</a>
+    </nav>
+
+</aside>
+
+<main>
+    <!-- STATISTIQUES RÉELLES -->
+    <div class="content-section">
+        <div class="stats-real-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin: 20px 0;">
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 25px; border-radius: 12px; text-align: center;">
+                <div style="font-size: 48px; font-weight: bold;">{{ nb_factures_total }}</div>
+                <div style="font-size: 16px; margin-top: 10px;">Total Facturas</div>
+            </div>
+            <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; padding: 25px; border-radius: 12px; text-align: center;">
+                <div style="font-size: 48px; font-weight: bold;">{{ "%.2f"|format(total_general) }} €</div>
+                <div style="font-size: 16px; margin-top: 10px;">Cifra de negocios total</div>
+            </div>
+            <div style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; padding: 25px; border-radius: 12px; text-align: center;">
+                <div style="font-size: 48px; font-weight: bold;">{{ nb_mecanique }}</div>
+                <div style="font-size: 16px; margin-top: 10px;">Intervenciones Mecánica</div>
+            </div>
+            <div style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: white; padding: 25px; border-radius: 12px; text-align: center;">
+                <div style="font-size: 48px; font-weight: bold;">{{ nb_lavage }}</div>
+                <div style="font-size: 16px; margin-top: 10px;">Servicios Lavado</div>
+            </div>
+            <div style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); color: white; padding: 25px; border-radius: 12px; text-align: center;">
+                <div style="font-size: 48px; font-weight: bold;">{{ nb_magasin }}</div>
+                <div style="font-size: 16px; margin-top: 10px;">Ventas Tienda</div>
+            </div>
+            <div style="background: linear-gradient(135deg, #ff9a56 0%, #ff6a88 100%); color: white; padding: 25px; border-radius: 12px; text-align: center;">
+                <div style="font-size: 48px; font-weight: bold;">{{ nb_stock_critique }}</div>
+                <div style="font-size: 16px; margin-top: 10px;">Artículos en stock crítico</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GRAPHIQUES -->
+    <div class="content-section">
+        <div style="max-width: 500px; margin: 30px auto;">
+            <canvas id="revenusChart"></canvas>
+        </div>
+        <div class="stats-real-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 30px;">
+            <div style="background: #e8f5e9; padding: 20px; border-radius: 10px; text-align: center; border-left: 4px solid #4caf50;">
+                <div style="font-size: 28px; font-weight: bold; color: #2e7d32;">{{ "%.2f"|format(total_mecanique) }} €</div>
+                <div style="color: #666; margin-top: 8px;">🔧 Mecánica</div>
+            </div>
+            <div style="background: #e3f2fd; padding: 20px; border-radius: 10px; text-align: center; border-left: 4px solid #2196f3;">
+                <div style="font-size: 28px; font-weight: bold; color: #1565c0;">{{ "%.2f"|format(total_lavage) }} €</div>
+                <div style="color: #666; margin-top: 8px;">🚗 Lavado</div>
+            </div>
+            <div style="background: #fff3e0; padding: 20px; border-radius: 10px; text-align: center; border-left: 4px solid #ff9800;">
+                <div style="font-size: 28px; font-weight: bold; color: #e65100;">{{ "%.2f"|format(total_magasin) }} €</div>
+                <div style="color: #666; margin-top: 8px;">🏪 Tienda</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-section">
+        <div style="max-width: 700px; margin: 30px auto;">
+            <canvas id="servicesChart"></canvas>
+        </div>
+    </div>
+
+    <!-- GRAPHIQUES PAR PÉRIODE -->
+    <div class="content-section">
+        <div style="max-width: 900px; margin: 30px auto;">
+            <canvas id="revenusJourChart"></canvas>
+        </div>
+    </div>
+
+    <div class="content-section">
+        <div style="max-width: 900px; margin: 30px auto;">
+            <canvas id="revenusSemaineChart"></canvas>
+        </div>
+    </div>
+
+    <div class="content-section">
+        <div style="max-width: 900px; margin: 30px auto;">
+            <canvas id="revenusMoisChart"></canvas>
+        </div>
+    </div>
+
+</main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+// Graphique de répartition des revenus (Donut)
+const ctxRevenus = document.getElementById('revenusChart');
+new Chart(ctxRevenus, {
+    type: 'doughnut',
+    data: {
+        labels: ['Mecánica', 'Lavado', 'Tienda'],
+        datasets: [{
+            data: [{{ total_mecanique }}, {{ total_lavage }}, {{ total_magasin }}],
+            backgroundColor: ['#4caf50', '#2196f3', '#ff9800'],
+            borderWidth: 3,
+            borderColor: '#fff'
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        plugins: {
+            legend: {
+                position: 'bottom',
+                labels: {
+                    font: {
+                        size: 14
+                    },
+                    padding: 20
+                }
+            },
+            tooltip: {
+                callbacks: {
+                    label: function(context) {
+                        let label = context.label || '';
+                        if (label) {
+                            label += ': ';
+                        }
+                        label += context.parsed.toFixed(2) + ' €';
+                        return label;
+                    }
+                }
+            }
+        }
+    }
+});
+
+// Graphique nombre de services (Bar)
+const ctxServices = document.getElementById('servicesChart');
+new Chart(ctxServices, {
+    type: 'bar',
+    data: {
+        labels: ['Mecánica', 'Lavado', 'Tienda'],
+        datasets: [{
+            label: 'Número de servicios',
+            data: [{{ nb_mecanique }}, {{ nb_lavage }}, {{ nb_magasin }}],
+            backgroundColor: [
+                'rgba(76, 175, 80, 0.8)',
+                'rgba(33, 150, 243, 0.8)',
+                'rgba(255, 152, 0, 0.8)'
+            ],
+            borderColor: [
+                'rgb(76, 175, 80)',
+                'rgb(33, 150, 243)',
+                'rgb(255, 152, 0)'
+            ],
+            borderWidth: 2
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        plugins: {
+            legend: {
+                display: false
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    stepSize: 1
+                }
+            }
+        }
+    }
+});
+
+// Graphique revenus par jour (Line)
+const ctxJour = document.getElementById('revenusJourChart');
+const joursLabels = {{ jours_labels|tojson|safe }};
+const joursData = {{ jours_data|tojson|safe }};
+console.log('Jours labels:', joursLabels);
+console.log('Jours data:', joursData);
+
+new Chart(ctxJour, {
+    type: 'line',
+    data: {
+        labels: joursLabels,
+        datasets: [{
+            label: 'Ingresos diarios (€)',
+            data: joursData,
+            backgroundColor: 'rgba(102, 126, 234, 0.2)',
+            borderColor: 'rgb(102, 126, 234)',
+            borderWidth: 3,
+            fill: true,
+            tension: 0.4,
+            pointRadius: 5,
+            pointBackgroundColor: 'rgb(102, 126, 234)',
+            pointBorderColor: '#fff',
+            pointBorderWidth: 2
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        plugins: {
+            legend: {
+                display: true,
+                position: 'top'
+            },
+            tooltip: {
+                callbacks: {
+                    label: function(context) {
+                        return context.dataset.label + ': ' + context.parsed.y.toFixed(2) + ' €';
+                    }
+                }
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    callback: function(value) {
+                        return value + ' €';
+                    }
+                }
+            }
+        }
+    }
+});
+
+// Graphique revenus par semaine (Bar)
+const ctxSemaine = document.getElementById('revenusSemaineChart');
+const semainesLabels = {{ semaines_labels|tojson|safe }};
+const semainesData = {{ semaines_data|tojson|safe }};
+console.log('Semaines labels:', semainesLabels);
+console.log('Semaines data:', semainesData);
+
+new Chart(ctxSemaine, {
+    type: 'bar',
+    data: {
+        labels: semainesLabels,
+        datasets: [{
+            label: 'Ingresos semanales (€)',
+            data: semainesData,
+            backgroundColor: 'rgba(76, 175, 80, 0.7)',
+            borderColor: 'rgb(76, 175, 80)',
+            borderWidth: 2
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        plugins: {
+            legend: {
+                display: true,
+                position: 'top'
+            },
+            tooltip: {
+                callbacks: {
+                    label: function(context) {
+                        return context.dataset.label + ': ' + context.parsed.y.toFixed(2) + ' €';
+                    }
+                }
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    callback: function(value) {
+                        return value + ' €';
+                    }
+                }
+            }
+        }
+    }
+});
+
+// Graphique revenus par mois (Bar horizontal)
+const ctxMois = document.getElementById('revenusMoisChart');
+const moisLabels = {{ mois_labels|tojson|safe }};
+const moisData = {{ mois_data|tojson|safe }};
+console.log('Mois labels:', moisLabels);
+console.log('Mois data:', moisData);
+
+new Chart(ctxMois, {
+    type: 'bar',
+    data: {
+        labels: moisLabels,
+        datasets: [{
+            label: 'Ingresos mensuales (€)',
+            data: moisData,
+            backgroundColor: 'rgba(255, 152, 0, 0.7)',
+            borderColor: 'rgb(255, 152, 0)',
+            borderWidth: 2
+        }]
+    },
+    options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: true,
+        plugins: {
+            legend: {
+                display: true,
+                position: 'top'
+            },
+            tooltip: {
+                callbacks: {
+                    label: function(context) {
+                        return context.dataset.label + ': ' + context.parsed.x.toFixed(2) + ' €';
+                    }
+                }
+            }
+        },
+        scales: {
+            x: {
+                beginAtZero: true,
+                ticks: {
+                    callback: function(value) {
+                        return value + ' €';
+                    }
+                }
+            }
+        }
+    }
+});
+</script>
+
+</body>
+</html>

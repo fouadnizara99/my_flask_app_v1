@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>MECANICA   /    Garaje</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet"
+     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/buttons.css') }}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+    }
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding-top: 200px;
+    }
+    .btns {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 40px;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+    .btn {
+        background: white;
+        color: #333;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        border-radius: 25px;
+        text-decoration: none;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        padding: 50px 30px;
+        position: relative;
+        overflow: hidden;
+    }
+    .btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        z-index: 0;
+    }
+    .btn:hover::before {
+        opacity: 1;
+    }
+    .btn:hover {
+        transform: translateY(-10px) scale(1.05);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+    .btn:hover .btn-icon,
+    .btn:hover .btn-text {
+        color: white;
+    }
+    .btn:active {
+        transform: translateY(-5px) scale(1.02);
+    }
+    .btn-icon {
+        font-size: 90px;
+        margin-bottom: 20px;
+        transition: all 0.4s ease;
+        position: relative;
+        z-index: 1;
+    }
+    .btn-text {
+        font-size: 24px;
+        font-weight: bold;
+        text-align: center;
+        transition: all 0.4s ease;
+        position: relative;
+        z-index: 1;
+    }
+    .btn-mecanique .btn-icon { color: #ff6b6b; }
+    .btn-lavage .btn-icon { color: #4ecdc4; }
+    .btn-magasin .btn-icon { color: #45b7d1; }
+    .btn-analytique .btn-icon { color: #feca57; }
+    .btn-factures .btn-icon { color: #5f27cd; }
+    .trial-banner {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 2000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 8px 20px;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+    .trial-banner.warning {
+        background: linear-gradient(90deg, #f39c12, #e67e22);
+        color: white;
+    }
+    .trial-banner.danger {
+        background: linear-gradient(90deg, #e74c3c, #c0392b);
+        color: white;
+        animation: pulse-banner 1.5s infinite;
+    }
+    .trial-banner.success {
+        background: linear-gradient(90deg, #27ae60, #2ecc71);
+        color: white;
+    }
+    @keyframes pulse-banner {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.85; }
+    }
+    .trial-banner i {
+        font-size: 16px;
+    }
+    body {
+        padding-top: 230px !important;
+    }
+    header {
+        top: 34px !important;
+    }
+</style>
+</head>
+<body>
+
+{% if licence_active %}
+<div class="trial-banner success">
+    <i class="fa-solid fa-circle-check"></i>
+    Licencia activada — Acceso completo
+</div>
+{% elif jours_restants is not none and jours_restants > 1 %}
+<div class="trial-banner warning">
+    <i class="fa-solid fa-clock"></i>
+    Período de prueba: <strong>{{ jours_restants }} días restantes</strong> — Active su licencia para continuar sin interrupciones
+</div>
+{% elif jours_restants == 1 %}
+<div class="trial-banner danger">
+    <i class="fa-solid fa-triangle-exclamation"></i>
+    Último día de prueba — Active su licencia hoy con la clave: <strong>SOS-GARAGE-2025</strong>
+</div>
+{% elif jours_restants == 0 %}
+<div class="trial-banner danger">
+    <i class="fa-solid fa-ban"></i>
+    Período de prueba expirado — <a href="/licence" style="color:white;text-decoration:underline;">Active su licencia</a>
+</div>
+{% endif %}
+
+<header>
+    <img src="{{ url_for('static', filename='img/logo.png') }}" class="logo">
+    <h1>MECÁNICA / Taller – Gestión</h1>
+    <a href="/logout" class="logout">Cerrar Sesión</a>
+</header>
+
+<div class="btns">
+
+    {% if "all" in session.pages or "mecanique" in session.pages %}
+    <a class="btn btn-mecanique" href="/mecanique">
+        <i class="fa-solid fa-screwdriver-wrench btn-icon"></i>
+        <span class="btn-text">SERVICIO MECÁNICA</span>
+    </a>
+    {% endif %}
+
+    {% if "all" in session.pages or "lavage" in session.pages %}
+    <a class="btn btn-lavage" href="/lavage">
+        <i class="fa-solid fa-car-side btn-icon"></i>
+        <span class="btn-text">SERVICIO LAVADO</span>
+    </a>
+    {% endif %}
+
+    {% if "all" in session.pages or "magasin" in session.pages %}
+    <a class="btn btn-magasin" href="/magasin">
+        <i class="fa-solid fa-warehouse btn-icon"></i>
+        <span class="btn-text">TIENDA Y STOCK</span>
+    </a>
+    {% endif %}
+
+    {% if "all" in session.pages %}
+    <a class="btn btn-analytique" href="/analytique">
+        <i class="fa-solid fa-chart-pie btn-icon"></i>
+        <span class="btn-text">ANALÍTICA</span>
+    </a>
+    <a class="btn btn-factures" href="/factures">
+        <i class="fa-solid fa-receipt btn-icon"></i>
+        <span class="btn-text">FACTURACIÓN</span>
+    </a>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,286 @@
+ <!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>MECANICA   /    Garage</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/magasin.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/buttons.css') }}">
+<style>
+/* Header principal en haut de page */
+.top-header {
+    display: flex !important;
+    align-items: center !important;
+    background: #1e272e !important;
+    color: white !important;
+    padding: 30px 40px !important;
+    width: 100% !important;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1) !important;
+    z-index: 1000 !important;
+}
+
+.header-logo {
+    height: 180px !important;
+    width: auto !important;
+    margin-right: 40px !important;
+}
+
+.header-title {
+    font-size: 44px !important;
+    margin: 0 !important;
+    color: white !important;
+    flex: 1 !important;
+}
+
+.logout-btn {
+    background: #e84118 !important;
+    color: white !important;
+    padding: 10px 20px !important;
+    border-radius: 6px !important;
+    text-decoration: none !important;
+    font-weight: bold !important;
+    font-size: 14px !important;
+}
+
+.logout-btn:hover {
+    background: #c23616 !important;
+}
+
+/* Layout principal */
+.layout {
+    display: grid !important;
+    grid-template-columns: 200px 1fr 280px !important;
+    min-height: calc(100vh - 80px) !important;
+}
+
+.sidebar {
+    background: #1e272e !important;
+    color: white !important;
+    padding: 15px !important;
+}
+
+.sidebar .logo {
+    font-size: 18px !important;
+    font-weight: bold !important;
+    margin-bottom: 25px !important;
+    color: #b08d57 !important;
+    text-align: center !important;
+}
+
+.sidebar nav {
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+.sidebar nav a {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 12px 15px !important;
+    margin-bottom: 8px !important;
+    border-radius: 8px !important;
+    text-decoration: none !important;
+    color: white !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    transition: all 0.3s ease !important;
+    cursor: pointer !important;
+}
+
+.sidebar nav a:hover {
+    background: #2c3e50 !important;
+    transform: translateX(5px) !important;
+}
+
+.sidebar nav a.active {
+    background: #b08d57 !important;
+    color: white !important;
+    font-weight: bold !important;
+}
+</style>
+<script defer src="{{ url_for('static', filename='js/magasin.js') }}"></script>
+</head>
+
+<body>
+
+<!-- Header Principal Fixe -->
+<div class="top-header">
+    <img src="{{ url_for('static', filename='img/logo.png') }}" class="header-logo">
+    <h1 class="header-title">MECÁNICA / Taller – Gestión</h1>
+    <a href="/logout" class="logout-btn">Cerrar sesión</a>
+</div>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+    <div class="logo">
+        <div style="color: white; font-size: 18px; font-weight: 700; margin-bottom: 12px; text-align: center; letter-spacing: 1px; text-transform: uppercase; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">Bienvenido</div>
+        <div style="display:flex; justify-content:center; margin-top:10px;">
+            <div style="background:white; border:2px solid #b08d57; padding:6px; box-shadow:0 2px 8px rgba(0,0,0,0.3); border-radius:8px;">
+                <img src="{{ url_for('static', filename='img/barcode.png') }}" style="width:70px; height:70px; display:block;">
+            </div>
+        </div>
+    </div>
+    <nav>
+        <a href="{{ url_for('home') }}" class="home-btn">📊 Panel</a>
+        <a href="{{ url_for('mecanique') }}" class="home-btn">🔧 Mecánica</a>
+        <a href="{{ url_for('lavage') }}" class="home-btn">🚗 Lavado</a>
+        <a href="{{ url_for('magasin') }}" class="home-btn active">🏪 Tienda</a>
+        <a href="{{ url_for('analytique') }}" class="home-btn">📈 Analítica</a>
+        <a href="{{ url_for('factures') }}" class="home-btn">📄 Facturación</a>
+    </nav>
+
+</aside>
+
+<main>
+
+<header>
+    <h1>Tienda & Stock</h1>
+    <div style="display: flex; gap: 10px;">
+        <button class="save" onclick="ouvrirGestionStock()" style="background: #3498db;">📦 Gestionar Stock</button>
+        <button class="save" onclick="saveInvoice()">Guardar</button>
+    </div>
+</header>
+
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px;">
+    <div style="background:white; padding:10px 12px; border-radius:8px; border:1px solid #e0e0e0;">
+        <div style="font-weight:bold; color:#b08d57; margin-bottom:8px; font-size:12px; border-bottom:1px solid #b08d57; padding-bottom:4px; text-transform:uppercase; letter-spacing:0.5px;">Cliente</div>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+            <div style="display:flex; gap:10px; align-items:center; margin-bottom:2px;">
+                <label style="display:flex;align-items:center;gap:4px;font-size:13px;cursor:pointer;">
+                    <input type="radio" name="tipo_cliente_mag" value="nombre" checked onchange="toggleTipoCliente('mag',this.value)"> Nombre
+                </label>
+                <label style="display:flex;align-items:center;gap:4px;font-size:13px;cursor:pointer;">
+                    <input type="radio" name="tipo_cliente_mag" value="empresa" onchange="toggleTipoCliente('mag',this.value)"> Empresa
+                </label>
+            </div>
+            <input id="client" placeholder="Nombre del cliente" oninput="showNext(this,'nif_wrap')" style="padding:7px 10px; border-radius:7px; border:1px solid #ccc; font-size:13px; width:100%; box-sizing:border-box;">
+            <input id="empresa" placeholder="Nombre de la empresa" oninput="showNext(this,'nif_wrap')" style="padding:7px 10px; border-radius:7px; border:1px solid #ccc; font-size:13px; width:100%; box-sizing:border-box; display:none;">
+            <div id="nif_wrap" style="display:none;"><input id="nif" placeholder="NIF" oninput="showNext(this,'direccion_wrap')" style="padding:7px 10px; border-radius:7px; border:1px solid #ccc; font-size:13px; width:100%; box-sizing:border-box;"></div>
+            <div id="direccion_wrap" style="display:none;"><input id="direccion" placeholder="Dirección" oninput="showNext(this,'codigo_postal_wrap')" style="padding:7px 10px; border-radius:7px; border:1px solid #ccc; font-size:13px; width:100%; box-sizing:border-box;"></div>
+            <div id="codigo_postal_wrap" style="display:none;"><input id="codigo_postal" placeholder="Código Postal" oninput="showNext(this,'ciudad_wrap')" style="padding:7px 10px; border-radius:7px; border:1px solid #ccc; font-size:13px; width:100%; box-sizing:border-box;"></div>
+            <div id="ciudad_wrap" style="display:none;"><input id="ciudad" placeholder="Ciudad" oninput="showNext(this,'telefono_wrap')" style="padding:7px 10px; border-radius:7px; border:1px solid #ccc; font-size:13px; width:100%; box-sizing:border-box;"></div>
+            <div id="telefono_wrap" style="display:none;"><input id="telefono" placeholder="Teléfono (9 dígitos)" maxlength="9" oninput="this.value=this.value.replace(/\D/g,'')" style="padding:7px 10px; border-radius:7px; border:1px solid #ccc; font-size:13px; width:100%; box-sizing:border-box;"></div>
+        </div>
+    </div>
+    <div style="background:white; padding:10px 12px; border-radius:8px; border:1px solid #e0e0e0;">
+        <div style="font-weight:bold; color:#b08d57; margin-bottom:8px; font-size:12px; border-bottom:1px solid #b08d57; padding-bottom:4px; text-transform:uppercase; letter-spacing:0.5px;">Pedido</div>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+            <input id="reference" placeholder="Referencia pedido" style="padding:7px 10px; border-radius:7px; border:1px solid #ccc; font-size:13px;">
+        </div>
+    </div>
+</div>
+
+<div class="box">
+    <h2>Artículos vendidos</h2>
+    <table id="articlesTable">
+        <thead>
+            <tr>
+                <th style="padding: 10px; text-align: left; background:#2c3e50 !important; color:white !important;">Artículo</th>
+                <th style="padding: 10px; text-align: left; background:#2c3e50 !important; color:white !important;">Cant.</th>
+                <th style="padding: 10px; text-align: left; background:#2c3e50 !important; color:white !important;">Precio U (€)</th>
+                <th style="padding: 10px; text-align: left; background:#2c3e50 !important; color:white !important;">Total</th>
+                <th style="padding: 10px; text-align: left; background:#2c3e50 !important; color:white !important;">Acción</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+    <button class="add" onclick="addArticle()">+ Añadir Artículo</button>
+</div>
+
+<section class="factures-list" style="margin-top: 30px; padding: 20px; background: white; border-radius: 10px;">
+    <h2>📋 Facturas Guardadas</h2>
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr>
+                <th style="padding: 12px; text-align: left; background:#2c3e50 !important; color:white !important;">N°</th>
+                <th style="padding: 12px; text-align: left; background:#2c3e50 !important; color:white !important;">Fecha</th>
+                <th style="padding: 12px; text-align: left; background:#2c3e50 !important; color:white !important;">Cliente</th>
+                <th style="padding: 12px; text-align: left; background:#2c3e50 !important; color:white !important;">Referencia</th>
+                <th style="padding: 12px; text-align: left; background:#2c3e50 !important; color:white !important;">Total</th>
+                <th style="padding: 12px; text-align: left; background:#2c3e50 !important; color:white !important;">Acción</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if factures %}
+                {% for f in factures %}
+                <tr style="border-bottom: 1px solid #ddd;">
+                    <td style="padding: 12px;">{{ f.numero }}</td>
+                    <td style="padding: 12px;">{{ f.date }}</td>
+                    <td style="padding: 12px;">{{ f.client }}</td>
+                    <td style="padding: 12px;">{{ f.matricule }}</td>
+                    <td style="padding: 12px;">{{ "%.2f"|format(f.total) }} €</td>
+                    <td style="padding: 12px;">
+                        <button onclick="viewFacture({{ f.id }})" style="background:#3498db; color:white; border:none; padding:5px 10px; border-radius:5px; cursor:pointer;">👁️ Ver</button>
+                    </td>
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="6" style="text-align:center; color:#999; padding: 20px;">Ninguna factura guardada</td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</section>
+
+</main>
+
+<aside class="facture">
+    <h2>Resumen</h2>
+    <p><span>Fecha :</span><span id="factureDate"></span></p>
+    <hr>
+    <p><span>Subtotal :</span><span id="sousTotal">0 €</span></p>
+    <p><span>IVA 21% :</span><span id="tva">0 €</span></p>
+    <h3><span>Total IVA inc. :</span><span id="totalTTC">0 €</span></h3>
+    <hr>
+    <p style="flex-direction:column; align-items:flex-start; gap:5px;">
+        <span style="font-weight:bold; margin-bottom:4px;">Forma de pago</span>
+        <select id="forma_pago" onchange="toggleIban(this)" style="width:100%; padding:8px; border-radius:8px; border:1px solid #ccc; font-size:14px;">
+            <option value="Efectivo">Efectivo</option>
+            <option value="Tarjeta">Tarjeta</option>
+            <option value="Transferencia">Transferencia</option>
+            <option value="Bizum">Bizum</option>
+        </select>
+    </p>
+    <p style="flex-direction:column; align-items:flex-start; gap:5px;">
+        <span style="font-weight:bold; margin-bottom:4px;">Registro Mercantil <span style="font-weight:normal; color:#999;">(Opcional)</span></span>
+        <input id="registro_mercantil" placeholder="Ej: Tomo 1234, Folio 56" style="width:100%; padding:8px; border-radius:8px; border:1px solid #ccc; font-size:13px;">
+    </p>
+    <p id="iban_block" style="flex-direction:column; align-items:flex-start; gap:5px; display:none;">
+        <span style="font-weight:bold; margin-bottom:4px;">IBAN <span style="font-weight:normal; color:#999;">(Transferencia)</span></span>
+        <input id="iban" placeholder="ES00 0000 0000 0000 0000 0000" style="width:100%; padding:8px; border-radius:8px; border:1px solid #ccc; font-size:13px;">
+    </p>
+    <button class="gen" onclick="saveInvoice()">Guardar</button>
+</aside>
+<script>
+function showNext(input, nextId) {
+    const next = document.getElementById(nextId);
+    if(next && input.value.trim().length > 0) next.style.display = 'block';
+}
+function toggleTipoCliente(prefix, value) {
+    const clientEl = document.getElementById('client');
+    const empresaEl = document.getElementById('empresa');
+    ['nif_wrap','direccion_wrap','codigo_postal_wrap','ciudad_wrap','telefono_wrap'].forEach(id => {
+        const el = document.getElementById(id);
+        if(el) { el.style.display = 'none'; el.querySelector('input').value = ''; }
+    });
+    if(value === 'empresa') {
+        clientEl.style.display = 'none'; clientEl.value = '';
+        empresaEl.style.display = 'block'; empresaEl.focus();
+    } else {
+        empresaEl.style.display = 'none'; empresaEl.value = '';
+        clientEl.style.display = 'block'; clientEl.focus();
+    }
+}
+function toggleIban(sel) {
+    document.getElementById('iban_block').style.display = sel.value === 'Transferencia' ? 'flex' : 'none';
+}
+</script>
+
+</div>
+
+</body>
+</html>

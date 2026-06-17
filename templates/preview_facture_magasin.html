@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Factura Tienda</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: Arial, sans-serif; background:#f5f5f5; padding:20px; }
+.facture { max-width:800px; margin:0 auto; background:white; padding:40px; box-shadow:0 0 10px rgba(0,0,0,0.1); }
+.header { display:flex; justify-content:space-between; align-items:center; border-bottom:3px solid #b08d57; padding-bottom:20px; margin-bottom:30px; }
+.logo { font-size:20px; font-weight:bold; color:#b08d57; text-align:center; }
+.facture-info { text-align:right; }
+.facture-info h2 { color:#b08d57; margin-bottom:10px; }
+.facture-info p { margin:5px 0; color:#666; }
+.client-info { background:#f8f9fa; border-radius:6px; margin-bottom:0; }
+.client-info h3 { font-size:13px; font-weight:bold; color:#1e272e; margin-bottom:8px; text-transform:uppercase; letter-spacing:0.5px; }
+.client-info p { margin:4px 0; font-size:13px; color:#333; }
+table { width:100%; border-collapse:collapse; margin-bottom:30px; }
+th, td { padding:12px; text-align:left; border-bottom:1px solid #ddd; }
+th { background:#b08d57; color:white; font-weight:bold; }
+.text-right { text-align:right; }
+.totals { margin-left:auto; width:300px; }
+.totals p { display:flex; justify-content:space-between; padding:8px 0; }
+.totals .total-line { border-top:2px solid #b08d57; padding-top:10px; font-size:18px; font-weight:bold; color:#b08d57; }
+.footer { text-align:center; margin-top:40px; padding-top:20px; border-top:1px solid #ddd; color:#666; font-size:14px; }
+.actions { display:flex; gap:10px; margin-bottom:20px; }
+.btn { padding:12px 24px; border:none; border-radius:6px; cursor:pointer; font-size:16px; font-weight:bold; }
+.btn-print { background:#3498db; color:white; }
+.btn-save { background:#27ae60; color:white; }
+.btn-cancel { background:#e74c3c; color:white; }
+@media print {
+    body { background:white; padding:0; }
+    .actions { display:none; }
+    .facture { box-shadow:none; }
+}
+</style>
+</head>
+<body>
+
+<div class="facture">
+    <div class="actions">
+        <button class="btn btn-print" onclick="openPrint()">Imprimir</button>
+        <button class="btn btn-save" onclick="confirmSave()">Guardar en la base</button>
+        <button class="btn btn-cancel" onclick="goBack()">Volver</button>
+    </div>
+
+    <div class="header">
+        <div class="logo">
+            <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo" style="height:150px;">
+        </div>
+        <div class="facture-info">
+            <h2>FACTURA TIENDA</h2>
+            <p><strong>N°:</strong> <span id="numero"></span></p>
+            <p><strong>Fecha:</strong> <span id="date"></span></p>
+        </div>
+    </div>
+
+    <div style="display:flex; gap:16px; margin-bottom:20px; font-size:13px; color:#333;">
+        <div style="flex:1; background:#f8f9fa; border-left:4px solid #b08d57; padding:12px 16px; border-radius:6px;">
+            <div style="font-size:13px; font-weight:bold; color:#1e272e; margin-bottom:8px; text-transform:uppercase; letter-spacing:0.5px;">Cliente</div>
+            <p style="margin:4px 0;"><strong id="label_client">Nombre:</strong> <span id="client"></span></p>
+            <p style="margin:4px 0;"><strong>NIF:</strong> <span id="nif"></span></p>
+            <p style="margin:4px 0;"><strong>Dirección:</strong> <span id="direccion"></span></p>
+            <p style="margin:4px 0;"><strong>Código Postal:</strong> <span id="codigo_postal"></span></p>
+            <p style="margin:4px 0;"><strong>Ciudad:</strong> <span id="ciudad"></span></p>
+            <p style="margin:4px 0;"><strong>Teléfono:</strong> <span id="telefono"></span></p>
+            <p style="margin:4px 0;"><strong>Referencia:</strong> <span id="reference"></span></p>
+        </div>
+        <div style="flex:1; background:#f8f9fa; border-left:4px solid #b08d57; padding:12px 16px; border-radius:6px;">
+            <div style="font-size:13px; font-weight:bold; color:#1e272e; margin-bottom:8px; text-transform:uppercase; letter-spacing:0.5px;">Datos del Taller</div>
+            <p style="margin:4px 0;"><strong>Nombre comercial:</strong> DIMO Gestión</p>
+            <p style="margin:4px 0;"><strong>Razón social:</strong> DIMO Software S.L.</p>
+            <p style="margin:4px 0;"><strong>NIF:</strong> B12345678</p>
+            <p style="margin:4px 0;"><strong>Dirección:</strong> Calle Ejemplo 25</p>
+            <p style="margin:4px 0;"><strong>Código Postal:</strong> 28001</p>
+            <p style="margin:4px 0;"><strong>Ciudad:</strong> Madrid – España</p>
+            <p style="margin:4px 0;"><strong>Teléfono:</strong> +34 600 000 000</p>
+            <p style="margin:4px 0;"><strong>Email:</strong> info@dimo.es</p>
+        </div>
+    </div>
+
+    <h3>Artículos Vendidos</h3>
+    <table id="articlesTable">
+        <thead>
+            <tr>
+                <th>Artículo</th>
+                <th class="text-right">Cantidad</th>
+                <th class="text-right">Precio U.</th>
+                <th class="text-right">Total</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <div class="totals">
+        <p><span>Subtotal IVA Excl.:</span><span id="sousTotal"></span></p>
+        <p><span>IVA (21%):</span><span id="tva"></span></p>
+        <p class="total-line"><span>Total IVA Incl.:</span><span id="totalTTC"></span></p>
+    </div>
+
+    <div style="margin-top:20px; padding:15px 20px; background:#f8f9fa; border-radius:8px; font-size:13px; color:#333; border-left:4px solid #b08d57;">
+        <p style="margin:5px 0;"><strong>Forma de pago:</strong> <span id="forma_pago_display"></span></p>
+        <p id="registro_display" style="margin:5px 0; display:none;"><strong>Registro Mercantil:</strong> <span id="registro_mercantil_display"></span></p>
+        <p id="iban_display" style="margin:5px 0; display:none;"><strong>IBAN:</strong> <span id="iban_display_text"></span></p>
+    </div>
+
+    <div class="footer">
+        <p>MECÁNICA - Tienda y Stock</p>
+        <p>Gracias por su confianza</p>
+    </div>
+</div>
+
+<script>
+const data = {{ invoice|safe }};
+
+if(data) {
+    document.getElementById('numero').innerText = 'M' + Date.now();
+    document.getElementById('date').innerText = data.date;
+    document.getElementById('client').innerText = data.empresa ? data.empresa : (data.client || '-');
+    document.getElementById('label_client').innerText = data.empresa ? 'Empresa:' : 'Nombre:';
+    document.getElementById('nif').innerText = data.nif || '';
+    document.getElementById('direccion').innerText = data.direccion || '';
+    document.getElementById('codigo_postal').innerText = data.codigo_postal || '';
+    document.getElementById('ciudad').innerText = data.ciudad || '';
+    document.getElementById('telefono').innerText = data.telefono || '';
+    document.getElementById('reference').innerText = data.reference || '-';
+
+    const tbody = document.querySelector('#articlesTable tbody');
+    data.articles.forEach(a => {
+        const row = tbody.insertRow();
+        row.innerHTML = `
+            <td>${a.nom}</td>
+            <td class="text-right">${a.quantite}</td>
+            <td class="text-right">${a.prix} €</td>
+            <td class="text-right">${a.total}</td>
+        `;
+    });
+
+    document.getElementById('sousTotal').innerText = data.totals.sousTotal;
+    document.getElementById('tva').innerText = data.totals.tva;
+    document.getElementById('totalTTC').innerText = data.totals.totalTTC;
+    if(data.forma_pago) document.getElementById('forma_pago_display').innerText = data.forma_pago;
+    if(data.registro_mercantil) { document.getElementById('registro_mercantil_display').innerText = data.registro_mercantil; document.getElementById('registro_display').style.display = 'block'; }
+    if(data.iban) { document.getElementById('iban_display_text').innerText = data.iban; document.getElementById('iban_display').style.display = 'block'; }
+}
+
+function confirmSave() {
+    const totalTTC = parseFloat(data.totals.totalTTC.replace(/[^\d.,]/g, '').replace(',', '.'));
+        
+        fetch('/save_facture', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                numero: document.getElementById('numero').innerText,
+                client: data.client,
+                matricule: data.reference || '-',
+                type: 'Magasin',
+                total: totalTTC,
+                date: data.date,
+                details: {
+                    empresa: data.empresa,
+                    nif: data.nif,
+                    direccion: data.direccion,
+                    codigo_postal: data.codigo_postal,
+                    ciudad: data.ciudad,
+                    telefono: data.telefono,
+                    forma_pago: data.forma_pago,
+                    registro_mercantil: data.registro_mercantil,
+                    iban: data.iban,
+                    reference: data.reference,
+                    articles: data.articles,
+                    totals: data.totals
+                }
+            })
+        })
+        .then(response => response.json())
+        .then(result => {
+            if(result.success) {
+                alert('¡Factura guardada con éxito!');
+                goBack();
+            }
+        })
+        .catch(error => {
+            alert('Error al guardar');
+            console.error(error);
+        });
+}
+
+function openPrint() {
+    const token = sessionStorage.getItem('print_token') || '';
+    if(window.pywebview && window.pywebview.api) {
+        window.pywebview.api.open_invoice_window('/print_facture_magasin?token=' + token);
+    } else {
+        window.open('/print_facture_magasin?token=' + token, '_blank', 'width=900,height=800');
+    }
+}
+
+function goBack() {
+    window.location.href = '/magasin';
+}
+</script>
+
+</body>
+</html>

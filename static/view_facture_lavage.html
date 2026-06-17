@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Visualización Factura Lavado</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { height:100%; }
+body { font-family: Arial, sans-serif; background:white; font-size:12px; }
+.page-wrap { min-height:100vh; display:flex; flex-direction:column; padding:10px 20px; }
+.facture-body { flex:1; }
+.header { display:flex; justify-content:space-between; align-items:center; border-bottom:3px solid #2f6bff; padding-bottom:10px; margin-bottom:15px; }
+.facture-info { text-align:right; }
+.facture-info h2 { color:#2f6bff; margin-bottom:5px; font-size:16px; }
+.facture-info p { margin:2px 0; color:#666; font-size:11px; }
+table { width:100%; border-collapse:collapse; margin-bottom:12px; }
+th, td { padding:6px 8px; text-align:left; border-bottom:1px solid #ddd; font-size:11px; }
+th { background:#2f6bff; color:white; font-weight:bold; }
+.text-right { text-align:right; }
+.totals { margin-left:auto; width:260px; }
+.totals p { display:flex; justify-content:space-between; padding:4px 0; font-size:11px; }
+.totals .total-line { border-top:2px solid #2f6bff; padding-top:6px; font-size:14px; font-weight:bold; color:#2f6bff; }
+.footer { text-align:center; padding:10px; border-top:1px solid #ddd; color:#666; font-size:11px; margin-top:10px; }
+.actions { display:flex; gap:10px; margin-bottom:15px; }
+.btn { padding:8px 18px; border:none; border-radius:6px; cursor:pointer; font-size:13px; font-weight:bold; }
+.btn-print { background:#3498db; color:white; }
+.btn-close { background:#95a5a6; color:white; }
+@media print {
+    .actions { display:none; }
+    body { padding:0; }
+    .page-wrap { min-height:297mm; padding:8mm; }
+    @page { margin:0; size:A4; }
+}
+</style>
+</head>
+<body>
+
+<div class="page-wrap">
+<div class="actions">
+    <button class="btn btn-print" onclick="window.print()">Imprimir</button>
+    <button class="btn btn-close" onclick="closeWin()">Volver</button>
+</div>
+
+<div class="facture-body">
+    <div class="header">
+        <div><img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo" style="height:70px;"></div>
+        <div class="facture-info">
+            <h2>FACTURA LAVADO</h2>
+            <p><strong>N°:</strong> <span id="numero"></span></p>
+            <p><strong>Fecha:</strong> <span id="date"></span></p>
+        </div>
+    </div>
+
+    <div style="display:flex; gap:10px; margin-bottom:12px; font-size:11px; color:#333;">
+        <div style="flex:1; background:#f8f9fa; border-left:4px solid #2f6bff; padding:8px 12px; border-radius:6px;">
+            <div style="font-size:11px; font-weight:bold; color:#1e272e; margin-bottom:5px; text-transform:uppercase;">Cliente y Vehículo</div>
+            <p style="margin:3px 0;"><strong id="label_client">Nombre:</strong> <span id="client"></span></p>
+            <p style="margin:3px 0;"><strong>NIF:</strong> <span id="nif"></span></p>
+            <p style="margin:3px 0;"><strong>Dirección:</strong> <span id="direccion"></span></p>
+            <p style="margin:3px 0;"><strong>Código Postal:</strong> <span id="codigo_postal"></span></p>
+            <p style="margin:3px 0;"><strong>Ciudad:</strong> <span id="ciudad"></span></p>
+            <p style="margin:3px 0;"><strong>Teléfono:</strong> <span id="telefono"></span></p>
+            <p style="margin:3px 0;"><strong>Matrícula:</strong> <span id="matricule"></span></p>
+        </div>
+        <div style="flex:1; background:#f8f9fa; border-left:4px solid #2f6bff; padding:8px 12px; border-radius:6px;">
+            <div style="font-size:11px; font-weight:bold; color:#1e272e; margin-bottom:5px; text-transform:uppercase;">Datos del Taller</div>
+            <p style="margin:3px 0;"><strong>Nombre comercial:</strong> DIMO Gestión</p>
+            <p style="margin:3px 0;"><strong>NIF:</strong> B12345678</p>
+            <p style="margin:3px 0;"><strong>Dirección:</strong> Calle Ejemplo 25</p>
+            <p style="margin:3px 0;"><strong>Código Postal:</strong> 28001</p>
+            <p style="margin:3px 0;"><strong>Ciudad:</strong> Madrid – España</p>
+            <p style="margin:3px 0;"><strong>Teléfono:</strong> +34 600 000 000</p>
+        </div>
+    </div>
+
+    <h3 style="font-size:12px; margin-bottom:6px;">Servicios de Lavado</h3>
+    <table id="servicesTable">
+        <thead><tr><th>Servicio</th><th class="text-right">Precio</th></tr></thead>
+        <tbody></tbody>
+    </table>
+
+    <div id="produitsSection" style="display:none; margin-bottom:12px;">
+        <h3 style="font-size:12px; margin-bottom:6px;">Productos Vendidos</h3>
+        <table id="produitsTable">
+            <thead><tr><th>Producto</th><th>Cant.</th><th>Precio U.</th><th class="text-right">Total</th></tr></thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <div class="totals">
+        <p><span>Base IVA Excl.:</span><span id="ht"></span></p>
+        <p><span>IVA (21%):</span><span id="tva"></span></p>
+        <p class="total-line"><span>Total IVA Incl.:</span><span id="ttc"></span></p>
+    </div>
+
+    <div style="margin-top:12px; padding:10px 14px; background:#f8f9fa; border-radius:8px; font-size:11px; color:#333; border-left:4px solid #2f6bff;">
+        <p style="margin:3px 0;"><strong>Forma de pago:</strong> <span id="forma_pago_display"></span></p>
+        <p id="registro_display" style="margin:3px 0; display:none;"><strong>Registro Mercantil:</strong> <span id="registro_mercantil_display"></span></p>
+        <p id="iban_display" style="margin:3px 0; display:none;"><strong>IBAN:</strong> <span id="iban_display_text"></span></p>
+    </div>
+</div>
+
+<div class="footer">
+    <p>MECÁNICA - Servicio de Lavado de Automóviles</p>
+    <p>Gracias por su confianza</p>
+</div>
+</div>
+
+<script>
+const data = {{ invoice|safe }};
+const details = data.details || {};
+
+if(data) {
+    document.getElementById('numero').innerText = data.numero;
+    document.getElementById('date').innerText = data.date;
+    document.getElementById('client').innerText = details.empresa ? details.empresa : (data.client || '-');
+    document.getElementById('label_client').innerText = details.empresa ? 'Empresa:' : 'Nombre:';
+    document.getElementById('nif').innerText = details.nif || '-';
+    document.getElementById('direccion').innerText = details.direccion || '-';
+    document.getElementById('codigo_postal').innerText = details.codigo_postal || '-';
+    document.getElementById('ciudad').innerText = details.ciudad || '-';
+    document.getElementById('telefono').innerText = details.telefono || '-';
+    document.getElementById('matricule').innerText = data.matricule || '-';
+
+    if(details.services) {
+        const tbody = document.querySelector('#servicesTable tbody');
+        details.services.forEach(s => {
+            const row = tbody.insertRow();
+            row.innerHTML = `<td>${s.name}</td><td class="text-right">${parseFloat(s.price).toFixed(2)} €</td>`;
+        });
+    }
+    if(details.produits && details.produits.length > 0) {
+        document.getElementById('produitsSection').style.display = 'block';
+        const produitsTbody = document.querySelector('#produitsTable tbody');
+        details.produits.forEach(p => {
+            const row = produitsTbody.insertRow();
+            row.innerHTML = `<td>${p.nom}</td><td>${p.quantite}</td><td>${p.prix} €</td><td class="text-right">${p.total}</td>`;
+        });
+    }
+    if(details.totals) {
+        document.getElementById('ht').innerText = details.totals.ht;
+        document.getElementById('tva').innerText = details.totals.tva;
+        document.getElementById('ttc').innerText = details.totals.ttc;
+    }
+    if(details.forma_pago) document.getElementById('forma_pago_display').innerText = details.forma_pago;
+    if(details.registro_mercantil) { document.getElementById('registro_mercantil_display').innerText = details.registro_mercantil; document.getElementById('registro_display').style.display='block'; }
+    if(details.iban) { document.getElementById('iban_display_text').innerText = details.iban; document.getElementById('iban_display').style.display='block'; }
+}
+
+function closeWin() {
+    window.location.href = '{{ back }}';
+}
+</script>
+</body>
+</html>

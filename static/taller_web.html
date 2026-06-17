@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AutoPro Taller Mecánico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,600;0,700;0,900;1,700&family=Barlow+Condensed:wght@700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --noir:#111111;
+  --rouge:#E11D48;
+  --rouge2:#be1239;
+  --blanc:#FFFFFF;
+  --gris:#6B7280;
+  --gris2:#F3F4F6;
+  --gris3:#E5E7EB;
+  --card:#1a1a1a;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Barlow',sans-serif;background:#111111;color:#fff;overflow-x:hidden}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:#111}
+::-webkit-scrollbar-thumb{background:#E11D48;border-radius:3px}
+
+/* TOPBAR */
+.topbar{background:#E11D48;padding:8px 0;text-align:center;font-size:13px;font-weight:600;letter-spacing:.5px;position:relative;z-index:100}
+.topbar span{margin:0 16px}
+.topbar a{color:#fff;text-decoration:none}
+
+/* NAVBAR */
+nav{position:sticky;top:0;z-index:999;background:rgba(17,17,17,0.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,0.06)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:68px}
+.nav-logo{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:900;letter-spacing:1px;color:#fff}
+.nav-logo span{color:#E11D48}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{color:rgba(255,255,255,0.75);text-decoration:none;font-size:14px;font-weight:600;letter-spacing:.5px;transition:color .2s}
+.nav-links a:hover{color:#E11D48}
+.nav-cta{background:#E11D48;color:#fff;padding:9px 22px;border-radius:6px;font-size:13px;font-weight:700;letter-spacing:.5px;text-decoration:none;transition:background .2s}
+.nav-cta:hover{background:#be1239}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.hamburger span{width:24px;height:2px;background:#fff;border-radius:2px;transition:.3s}
+@media(max-width:860px){
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+}
+.mobile-menu{display:none;position:fixed;inset:0;background:rgba(17,17,17,0.98);z-index:9999;flex-direction:column;align-items:center;justify-content:center;gap:32px}
+.mobile-menu.open{display:flex}
+.mobile-menu a{color:#fff;font-size:24px;font-weight:700;text-decoration:none;letter-spacing:1px}
+.mobile-menu a:hover{color:#E11D48}
+.mobile-menu .close-btn{position:absolute;top:24px;right:24px;background:none;border:none;color:#fff;font-size:28px;cursor:pointer}
+
+/* WRAP */
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* HERO */
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;background:#111}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1625047509168-a7026f36de04?w=1600&q=80') center/cover no-repeat;opacity:0.25}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(17,17,17,0.95) 40%,rgba(225,29,72,0.15) 100%)}
+.hero-content{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:0 24px;width:100%}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(225,29,72,0.15);border:1px solid rgba(225,29,72,0.4);color:#E11D48;padding:6px 16px;border-radius:4px;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:24px}
+.hero-badge::before{content:'';width:6px;height:6px;background:#E11D48;border-radius:50%;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+.hero-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(48px,7vw,90px);font-weight:900;line-height:.95;text-transform:uppercase;letter-spacing:-1px;margin-bottom:24px}
+.hero-title span{color:#E11D48;display:block}
+.hero-sub{font-size:clamp(16px,2vw,19px);color:rgba(255,255,255,0.65);line-height:1.7;max-width:540px;margin-bottom:40px;font-weight:300}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:60px}
+.btn-primary{background:#E11D48;color:#fff;padding:14px 32px;border-radius:6px;font-size:15px;font-weight:700;text-decoration:none;letter-spacing:.5px;transition:.2s;display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{background:#be1239;transform:translateY(-2px)}
+.btn-secondary{background:transparent;color:#fff;padding:13px 32px;border-radius:6px;font-size:15px;font-weight:700;text-decoration:none;letter-spacing:.5px;border:2px solid rgba(255,255,255,0.3);transition:.2s;display:inline-flex;align-items:center;gap:8px}
+.btn-secondary:hover{border-color:#E11D48;color:#E11D48}
+.hero-stats{display:flex;gap:48px;flex-wrap:wrap}
+.hs{text-align:left}
+.hs-num{font-family:'Barlow Condensed',sans-serif;font-size:42px;font-weight:900;color:#E11D48;line-height:1}
+.hs-lbl{font-size:12px;color:rgba(255,255,255,0.5);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-top:4px}
+.hero-img-side{position:absolute;right:0;top:0;width:45%;height:100%;overflow:hidden}
+.hero-img-side img{width:100%;height:100%;object-fit:cover;opacity:0.35}
+@media(max-width:860px){.hero-img-side{display:none}.hero-stats{gap:28px}}
+
+/* SECTION TITLE */
+.sec-head{text-align:center;margin-bottom:56px}
+.sec-tag{display:inline-block;background:rgba(225,29,72,0.12);color:#E11D48;padding:5px 14px;border-radius:4px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px}
+.sec-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(32px,4.5vw,52px);font-weight:900;text-transform:uppercase;letter-spacing:-0.5px;color:#fff}
+.sec-title span{color:#E11D48}
+.sec-sub{color:rgba(255,255,255,0.5);font-size:15px;font-weight:300;margin-top:12px;max-width:520px;margin-left:auto;margin-right:auto}
+.section{padding:96px 0}
+.section.dark{background:#111}
+.section.darker{background:#0a0a0a}
+.section.light{background:#161616}
+
+/* SERVICIOS */
+.srv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+@media(max-width:1024px){.srv-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.srv-grid{grid-template-columns:1fr}}
+.srv-item{background:#161616;padding:40px 32px;border:1px solid rgba(255,255,255,0.04);transition:.3s;cursor:pointer;position:relative;overflow:hidden}
+.srv-item::after{content:'';position:absolute;bottom:0;left:0;width:0;height:3px;background:#E11D48;transition:.4s}
+.srv-item:hover{background:#1c1c1c;transform:translateY(-4px)}
+.srv-item:hover::after{width:100%}
+.srv-ico{font-size:38px;margin-bottom:20px;display:block}
+.srv-name{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#fff;margin-bottom:10px}
+.srv-desc{font-size:13px;color:rgba(255,255,255,0.45);line-height:1.7;font-weight:300}
+.srv-price{display:inline-block;margin-top:16px;background:rgba(225,29,72,0.1);color:#E11D48;padding:4px 12px;border-radius:4px;font-size:12px;font-weight:700;letter-spacing:.5px}
+
+/* POR QUE */
+.pq-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+@media(max-width:1024px){.pq-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.pq-grid{grid-template-columns:1fr}}
+.pq-card{background:#161616;border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:36px 28px;text-align:center;transition:.3s}
+.pq-card:hover{border-color:rgba(225,29,72,0.4);transform:translateY(-4px)}
+.pq-ico{width:60px;height:60px;background:rgba(225,29,72,0.1);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 20px}
+.pq-title{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#fff;margin-bottom:10px}
+.pq-text{font-size:13px;color:rgba(255,255,255,0.45);line-height:1.7;font-weight:300}
+
+/* PROCESO */
+.proceso-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.proceso-steps::before{content:'';position:absolute;top:40px;left:10%;right:10%;height:2px;background:linear-gradient(90deg,#E11D48,rgba(225,29,72,0.2));z-index:0}
+@media(max-width:860px){.proceso-steps{grid-template-columns:repeat(2,1fr);gap:24px}.proceso-steps::before{display:none}}
+@media(max-width:480px){.proceso-steps{grid-template-columns:1fr}}
+.paso{text-align:center;padding:0 20px;position:relative;z-index:1}
+.paso-num{width:80px;height:80px;background:#E11D48;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:32px;font-weight:900;color:#fff;margin:0 auto 24px;border:4px solid #111;box-shadow:0 0 0 2px #E11D48}
+.paso-title{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:700;text-transform:uppercase;color:#fff;margin-bottom:10px}
+.paso-text{font-size:13px;color:rgba(255,255,255,0.45);line-height:1.7}
+
+/* ANTES DESPUES */
+.ad-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:860px){.ad-grid{grid-template-columns:1fr}}
+.ad-card{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:4/3}
+.ad-card img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.ad-card:hover img{transform:scale(1.05)}
+.ad-overlay{position:absolute;inset:0;background:linear-gradient(0deg,rgba(17,17,17,0.9) 0%,transparent 60%);display:flex;align-items:flex-end;padding:24px}
+.ad-label{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;text-transform:uppercase;color:#fff}
+.ad-badge{display:inline-block;background:#E11D48;color:#fff;padding:3px 10px;border-radius:4px;font-size:11px;font-weight:700;margin-bottom:8px}
+
+/* GALERIA */
+.gal-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:240px 240px;gap:12px}
+@media(max-width:860px){.gal-grid{grid-template-columns:repeat(2,1fr);grid-template-rows:auto}}
+@media(max-width:480px){.gal-grid{grid-template-columns:1fr}}
+.gal-item{border-radius:8px;overflow:hidden;position:relative;cursor:pointer}
+.gal-item:first-child{grid-row:span 2;grid-column:span 1}
+.gal-item img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.gal-item:hover img{transform:scale(1.08)}
+.gal-item .gal-cap{position:absolute;inset:0;background:rgba(225,29,72,0.7);display:flex;align-items:center;justify-content:center;opacity:0;transition:.3s;font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+.gal-item:hover .gal-cap{opacity:1}
+
+/* OPINIONES */
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:860px){.rev-grid{grid-template-columns:1fr}}
+.rev-card{background:#161616;border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:28px;transition:.3s}
+.rev-card:hover{border-color:rgba(225,29,72,0.3)}
+.rev-stars{color:#E11D48;font-size:18px;margin-bottom:12px;letter-spacing:2px}
+.rev-text{font-size:14px;color:rgba(255,255,255,0.65);line-height:1.75;font-style:italic;margin-bottom:20px;font-weight:300}
+.rev-author{display:flex;align-items:center;gap:12px}
+.rev-av{width:42px;height:42px;border-radius:50%;background:#E11D48;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:900;flex-shrink:0}
+.rev-name{font-weight:700;font-size:14px;color:#fff}
+.rev-src{font-size:12px;color:rgba(255,255,255,0.35);margin-top:2px}
+.rev-header{display:flex;align-items:center;justify-content:center;gap:32px;margin-bottom:48px;padding:28px;background:#161616;border-radius:12px;border:1px solid rgba(255,255,255,0.06)}
+.rev-score{text-align:center}
+.rev-big{font-family:'Barlow Condensed',sans-serif;font-size:72px;font-weight:900;color:#E11D48;line-height:1}
+.rev-lbl{font-size:12px;color:rgba(255,255,255,0.4);font-weight:600;letter-spacing:1px;text-transform:uppercase}
+
+/* FAQ */
+.faq-list{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.faq-item{background:#161616;border:1px solid rgba(255,255,255,0.06);border-radius:10px;overflow:hidden}
+.faq-q{padding:22px 28px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-weight:700;font-size:15px;transition:.2s}
+.faq-q:hover{color:#E11D48}
+.faq-icon{width:28px;height:28px;border-radius:50%;background:rgba(225,29,72,0.1);color:#E11D48;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;flex-shrink:0;transition:.3s}
+.faq-a{padding:0 28px;max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s}
+.faq-a p{font-size:14px;color:rgba(255,255,255,0.5);line-height:1.8;font-weight:300}
+.faq-item.open .faq-a{max-height:200px;padding:0 28px 22px}
+.faq-item.open .faq-icon{transform:rotate(45deg);background:rgba(225,29,72,0.2)}
+
+/* RESERVA */
+#reserva{background:linear-gradient(135deg,#0a0a0a 0%,#1a0a0e 100%)}
+.form-wrap{max-width:700px;margin:0 auto;background:#161616;border:1px solid rgba(255,255,255,0.06);border-radius:16px;padding:48px}
+@media(max-width:560px){.form-wrap{padding:28px 20px}}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+@media(max-width:560px){.form-grid{grid-template-columns:1fr}}
+.form-group{display:flex;flex-direction:column;gap:8px}
+.form-group label{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.5)}
+.form-group input,.form-group select,.form-group textarea{background:#111;border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:13px 16px;font-size:14px;color:#fff;font-family:'Barlow',sans-serif;transition:.2s;outline:none;width:100%}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:#E11D48;box-shadow:0 0 0 3px rgba(225,29,72,0.1)}
+.form-group select option{background:#111;color:#fff}
+.btn-submit{width:100%;background:#E11D48;color:#fff;padding:16px;border:none;border-radius:8px;font-size:15px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:.2s;font-family:'Barlow',sans-serif;margin-top:8px}
+.btn-submit:hover{background:#be1239;transform:translateY(-2px)}
+
+/* CONTACTO */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+@media(max-width:860px){.contact-grid{grid-template-columns:1fr}}
+.contact-info{display:flex;flex-direction:column;gap:16px}
+.ci-item{display:flex;align-items:center;gap:16px;background:#161616;border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:20px 24px;transition:.2s}
+.ci-item:hover{border-color:rgba(225,29,72,0.3)}
+.ci-ico{width:44px;height:44px;background:rgba(225,29,72,0.1);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.ci-label{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:4px}
+.ci-val{font-size:15px;font-weight:600;color:#fff}
+.ci-val a{color:#fff;text-decoration:none}
+.ci-val a:hover{color:#E11D48}
+.map-box{border-radius:12px;overflow:hidden;height:340px;background:#161616;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,0.06);font-size:13px;color:rgba(255,255,255,0.3);flex-direction:column;gap:8px}
+.map-box span{font-size:40px}
+.horario-box{background:#161616;border:1px solid rgba(225,29,72,0.2);border-radius:12px;padding:28px;margin-top:16px}
+.horario-title{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:700;text-transform:uppercase;margin-bottom:16px;color:#E11D48}
+.horario-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:14px}
+.horario-row:last-child{border-bottom:none}
+.horario-row .day{color:rgba(255,255,255,0.5);font-weight:600}
+.horario-row .hours{color:#fff;font-weight:700}
+.horario-row.closed .hours{color:#E11D48}
+
+/* FOOTER */
+footer{background:#0a0a0a;border-top:1px solid rgba(255,255,255,0.06);padding:56px 0 24px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px}
+@media(max-width:860px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.footer-grid{grid-template-columns:1fr}}
+.footer-brand{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:900;color:#fff;margin-bottom:12px}
+.footer-brand span{color:#E11D48}
+.footer-desc{font-size:13px;color:rgba(255,255,255,0.35);line-height:1.7;max-width:280px;margin-bottom:20px}
+.footer-social{display:flex;gap:10px}
+.soc-btn{width:36px;height:36px;background:rgba(255,255,255,0.05);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:16px;transition:.2s;text-decoration:none;color:#fff}
+.soc-btn:hover{background:#E11D48}
+.footer-col-title{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,255,255,0.4);margin-bottom:16px}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-links a{color:rgba(255,255,255,0.5);text-decoration:none;font-size:14px;transition:.2s}
+.footer-links a:hover{color:#E11D48}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.06);padding-top:24px;display:flex;align-items:center;justify-content:space-between;font-size:13px;color:rgba(255,255,255,0.25)}
+@media(max-width:560px){.footer-bottom{flex-direction:column;gap:8px;text-align:center}}
+
+/* WHATSAPP FLOAT */
+.wa-float{position:fixed;bottom:28px;right:28px;z-index:9998;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.wa-btn{width:58px;height:58px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,0.4);cursor:pointer;transition:.3s;text-decoration:none}
+.wa-btn:hover{transform:scale(1.1);box-shadow:0 6px 28px rgba(37,211,102,0.55)}
+.wa-btn svg{width:28px;height:28px;fill:#fff}
+.wa-tooltip{background:#25D366;color:#fff;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:700;white-space:nowrap;animation:fadeIn .3s}
+@keyframes fadeIn{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:translateX(0)}}
+
+/* BACK TO TOP */
+.back-top{position:fixed;bottom:96px;right:28px;z-index:9997;width:42px;height:42px;background:rgba(225,29,72,0.9);border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;color:#fff;border:none;transition:.3s;opacity:0;pointer-events:none}
+.back-top.show{opacity:1;pointer-events:auto}
+.back-top:hover{background:#E11D48;transform:translateY(-3px)}
+
+/* DIVIDER */
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(225,29,72,0.3),transparent);margin:0}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <span>🔧 Lunes–Sábado: 8:00–20:00</span>
+  <span>|</span>
+  <span>📞 <a href="tel:+34600000000">+34 600 000 000</a></span>
+  <span>|</span>
+  <span>⚡ Diagnóstico Electrónico Gratis en tu Primera Visita</span>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">AUTO<span>PRO</span></div>
+    <ul class="nav-links">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#proceso">Proceso</a></li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#opiniones">Opiniones</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <a href="#reserva" class="nav-cta">Reservar Cita</a>
+    <a href="/gestion" style="background:rgba(225,29,72,0.12);color:#E11D48;padding:9px 18px;border-radius:6px;font-size:13px;font-weight:700;text-decoration:none;border:1px solid rgba(225,29,72,0.3);margin-left:8px">&#9881; Gesti&oacute;n</a>
+    <button class="hamburger" onclick="document.querySelector('.mobile-menu').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu">
+  <button class="close-btn" onclick="document.querySelector('.mobile-menu').classList.remove('open')">✕</button>
+  <a href="#servicios" onclick="document.querySelector('.mobile-menu').classList.remove('open')">Servicios</a>
+  <a href="#proceso" onclick="document.querySelector('.mobile-menu').classList.remove('open')">Proceso</a>
+  <a href="#galeria" onclick="document.querySelector('.mobile-menu').classList.remove('open')">Galería</a>
+  <a href="#opiniones" onclick="document.querySelector('.mobile-menu').classList.remove('open')">Opiniones</a>
+  <a href="#faq" onclick="document.querySelector('.mobile-menu').classList.remove('open')">FAQ</a>
+  <a href="#contacto" onclick="document.querySelector('.mobile-menu').classList.remove('open')">Contacto</a>
+  <a href="#reserva" onclick="document.querySelector('.mobile-menu').classList.remove('open')" style="color:#E11D48">Reservar Cita</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-img-side">
+    <img src="https://images.unsplash.com/photo-1625047509168-a7026f36de04?w=900&q=80" alt="Taller">
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">✦ Taller Mecánico Profesional</div>
+    <h1 class="hero-title">
+      TU COCHE EN<br>
+      <span>LAS MEJORES</span>
+      MANOS
+    </h1>
+    <p class="hero-sub">Mantenimiento, diagnóstico y reparación profesional para todo tipo de vehículos. Calidad garantizada.</p>
+    <div class="hero-btns">
+      <a href="#reserva" class="btn-primary">🗓 Reservar Cita</a>
+      <a href="tel:+34600000000" class="btn-secondary">📞 Llamar Ahora</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hs"><div class="hs-num">+5K</div><div class="hs-lbl">Vehículos Reparados</div></div>
+      <div class="hs"><div class="hs-num">12+</div><div class="hs-lbl">Años de Experiencia</div></div>
+      <div class="hs"><div class="hs-num">4.9★</div><div class="hs-lbl">Google Reviews</div></div>
+      <div class="hs"><div class="hs-num">98%</div><div class="hs-lbl">Clientes Satisfechos</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SERVICIOS -->
+<section id="servicios" class="section dark">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">Lo Que Hacemos</div>
+      <h2 class="sec-title">Nuestros <span>Servicios</span></h2>
+      <p class="sec-sub">Soluciones completas para el mantenimiento y reparación de tu vehículo</p>
+    </div>
+    <div class="srv-grid">
+      <div class="srv-item">
+        <span class="srv-ico">🛢️</span>
+        <div class="srv-name">Cambio de Aceite</div>
+        <div class="srv-desc">Cambio de aceite y filtro con productos de primera calidad para máximo rendimiento.</div>
+        <span class="srv-price">Desde 39€</span>
+      </div>
+      <div class="srv-item">
+        <span class="srv-ico">🔬</span>
+        <div class="srv-name">Diagnóstico Electrónico</div>
+        <div class="srv-desc">Análisis completo de la electrónica del vehículo con equipos de última generación.</div>
+        <span class="srv-price">Gratis 1ª visita</span>
+      </div>
+      <div class="srv-item">
+        <span class="srv-ico">🛞</span>
+        <div class="srv-name">Frenos</div>
+        <div class="srv-desc">Revisión, cambio de pastillas y discos de freno. Tu seguridad, nuestra prioridad.</div>
+        <span class="srv-price">Desde 79€</span>
+      </div>
+      <div class="srv-item">
+        <span class="srv-ico">⚙️</span>
+        <div class="srv-name">Neumáticos</div>
+        <div class="srv-desc">Cambio, equilibrado y alineación de neumáticos para todas las marcas y modelos.</div>
+        <span class="srv-price">Consultar</span>
+      </div>
+      <div class="srv-item">
+        <span class="srv-ico">❄️</span>
+        <div class="srv-name">Aire Acondicionado</div>
+        <div class="srv-desc">Carga de gas, limpieza del sistema y reparación de averías de climatización.</div>
+        <span class="srv-price">Desde 59€</span>
+      </div>
+      <div class="srv-item">
+        <span class="srv-ico">🔋</span>
+        <div class="srv-name">Baterías</div>
+        <div class="srv-desc">Diagnóstico y sustitución de batería con las mejores marcas del mercado.</div>
+        <span class="srv-price">Desde 89€</span>
+      </div>
+      <div class="srv-item">
+        <span class="srv-ico">🔩</span>
+        <div class="srv-name">Embrague</div>
+        <div class="srv-desc">Sustitución completa del kit de embrague con garantía de 12 meses.</div>
+        <span class="srv-price">Desde 299€</span>
+      </div>
+      <div class="srv-item">
+        <span class="srv-ico">📋</span>
+        <div class="srv-name">ITV Pre-Revisión</div>
+        <div class="srv-desc">Preparación completa de tu vehículo para superar la ITV a la primera.</div>
+        <span class="srv-price">Desde 49€</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- POR QUE -->
+<section id="porque" class="section light">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">Nuestra Diferencia</div>
+      <h2 class="sec-title">¿Por Qué <span>Elegirnos?</span></h2>
+      <p class="sec-sub">Más de 12 años ofreciendo el mejor servicio mecánico de la zona</p>
+    </div>
+    <div class="pq-grid">
+      <div class="pq-card">
+        <div class="pq-ico">🏆</div>
+        <div class="pq-title">Mecánicos Certificados</div>
+        <div class="pq-text">Todo nuestro equipo cuenta con certificaciones oficiales y formación continua en las últimas tecnologías.</div>
+      </div>
+      <div class="pq-card">
+        <div class="pq-ico">⚡</div>
+        <div class="pq-title">Atención Rápida</div>
+        <div class="pq-text">Diagnóstico en el día y reparaciones urgentes con la máxima prioridad para minimizar tu espera.</div>
+      </div>
+      <div class="pq-card">
+        <div class="pq-ico">🛡️</div>
+        <div class="pq-title">Garantía de Servicio</div>
+        <div class="pq-text">Todas nuestras reparaciones incluyen garantía de 12 meses. Tu tranquilidad está asegurada.</div>
+      </div>
+      <div class="pq-card">
+        <div class="pq-ico">💰</div>
+        <div class="pq-title">Precios Transparentes</div>
+        <div class="pq-text">Presupuesto gratuito y detallado antes de comenzar cualquier trabajo. Sin sorpresas en la factura.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROCESO -->
+<section id="proceso" class="section darker">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">Cómo Trabajamos</div>
+      <h2 class="sec-title">Proceso de <span>Trabajo</span></h2>
+      <p class="sec-sub">Simple, transparente y eficiente</p>
+    </div>
+    <div class="proceso-steps">
+      <div class="paso">
+        <div class="paso-num">01</div>
+        <div class="paso-title">Solicita Cita</div>
+        <div class="paso-text">Reserva online o por WhatsApp en menos de 2 minutos. Confirmación inmediata.</div>
+      </div>
+      <div class="paso">
+        <div class="paso-num">02</div>
+        <div class="paso-title">Diagnóstico</div>
+        <div class="paso-text">Análisis completo de tu vehículo con equipos de diagnóstico electrónico de última generación.</div>
+      </div>
+      <div class="paso">
+        <div class="paso-num">03</div>
+        <div class="paso-title">Reparación</div>
+        <div class="paso-text">Nuestros mecánicos certificados realizan el trabajo con piezas de calidad garantizada.</div>
+      </div>
+      <div class="paso">
+        <div class="paso-num">04</div>
+        <div class="paso-title">Entrega</div>
+        <div class="paso-text">Recoge tu vehículo en perfecto estado con informe detallado y garantía por escrito.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ANTES Y DESPUES -->
+<section id="antesdespues" class="section dark">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">Resultados Reales</div>
+      <h2 class="sec-title">Antes y <span>Después</span></h2>
+      <p class="sec-sub">Transformaciones reales realizadas en nuestro taller</p>
+    </div>
+    <div class="ad-grid">
+      <div class="ad-card">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Frenos">
+        <div class="ad-overlay">
+          <div>
+            <div class="ad-badge">Resultado</div>
+            <div class="ad-label">Sistema de Frenos</div>
+          </div>
+        </div>
+      </div>
+      <div class="ad-card">
+        <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=600&q=80" alt="Motor">
+        <div class="ad-overlay">
+          <div>
+            <div class="ad-badge">Resultado</div>
+            <div class="ad-label">Motor Revisado</div>
+          </div>
+        </div>
+      </div>
+      <div class="ad-card">
+        <img src="https://images.unsplash.com/photo-1580274455191-1c62238fa333?w=600&q=80" alt="Limpieza">
+        <div class="ad-overlay">
+          <div>
+            <div class="ad-badge">Resultado</div>
+            <div class="ad-label">Limpieza Técnica</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- GALERIA -->
+<section id="galeria" class="section light">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">Nuestro Taller</div>
+      <h2 class="sec-title">Galería de <span>Trabajos</span></h2>
+      <p class="sec-sub">Instalaciones modernas y equipos de última generación</p>
+    </div>
+    <div class="gal-grid">
+      <div class="gal-item"><img src="https://images.unsplash.com/photo-1625047509168-a7026f36de04?w=600&q=80" alt="Taller"><div class="gal-cap">Taller</div></div>
+      <div class="gal-item"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600&q=80" alt="Equipos"><div class="gal-cap">Equipos</div></div>
+      <div class="gal-item"><img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600&q=80" alt="Reparación"><div class="gal-cap">Reparaciones</div></div>
+      <div class="gal-item"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Clientes"><div class="gal-cap">Clientes</div></div>
+      <div class="gal-item"><img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=600&q=80" alt="Motor"><div class="gal-cap">Motor</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- OPINIONES -->
+<section id="opiniones" class="section darker">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">Lo Que Dicen</div>
+      <h2 class="sec-title">Opiniones de <span>Clientes</span></h2>
+    </div>
+    <div class="rev-header">
+      <div class="rev-score">
+        <div class="rev-big">4.9</div>
+        <div style="color:#E11D48;font-size:22px;margin:4px 0">★★★★★</div>
+        <div class="rev-lbl">Google Reviews</div>
+      </div>
+      <div style="width:1px;height:80px;background:rgba(255,255,255,0.08)"></div>
+      <div style="text-align:center">
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:48px;font-weight:900;color:#E11D48">+380</div>
+        <div class="rev-lbl">Reseñas Verificadas</div>
+      </div>
+      <div style="width:1px;height:80px;background:rgba(255,255,255,0.08)"></div>
+      <div style="text-align:center">
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:48px;font-weight:900;color:#E11D48">98%</div>
+        <div class="rev-lbl">Recomendarían</div>
+      </div>
+    </div>
+    <div class="rev-grid">
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <div class="rev-text">"Llevé mi coche con un problema en los frenos y lo tuvieron listo en el mismo día. Precio justo y trato excelente. Sin duda, el mejor taller de la zona."</div>
+        <div class="rev-author"><div class="rev-av">C</div><div><div class="rev-name">Carlos Martínez</div><div class="rev-src">Google Reviews · hace 2 semanas</div></div></div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <div class="rev-text">"El diagnóstico electrónico gratuito me ahorró mucho dinero. Detectaron el problema exacto sin andarse con rodeos. Profesionales al 100%."</div>
+        <div class="rev-author"><div class="rev-av">L</div><div><div class="rev-name">Laura González</div><div class="rev-src">Google Reviews · hace 1 mes</div></div></div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <div class="rev-text">"Cambio de embrague perfecto. Me dieron presupuesto detallado antes y el precio final fue exactamente ese. Garantía de 12 meses. Muy recomendable."</div>
+        <div class="rev-author"><div class="rev-av">M</div><div><div class="rev-name">Miguel Rodríguez</div><div class="rev-src">Google Reviews · hace 3 semanas</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FAQ -->
+<section id="faq" class="section dark">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">Preguntas</div>
+      <h2 class="sec-title">Preguntas <span>Frecuentes</span></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">¿Cuánto tarda una revisión completa? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>Una revisión completa tarda entre 1 y 3 horas dependiendo del vehículo. Para reparaciones más complejas, te informamos del tiempo estimado al recibir el vehículo. Ofrecemos servicio de recogida y entrega a domicilio.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">¿Ofrecen garantía en las reparaciones? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>Sí, todas nuestras reparaciones incluyen garantía mínima de 12 meses o 20.000 km en piezas y mano de obra. Trabajamos con piezas originales o de primera calidad equivalente.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">¿Aceptan cita por WhatsApp? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>¡Sí! Puedes reservar tu cita por WhatsApp, llamada telefónica o a través del formulario de nuestra web. Respondemos en menos de 15 minutos durante el horario de apertura.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">¿El diagnóstico electrónico es gratuito? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>El diagnóstico electrónico es completamente gratuito en tu primera visita. Para clientes habituales, ofrecemos diagnóstico gratuito con cualquier reparación de más de 100€.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">¿Trabajan con todas las marcas? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>Trabajamos con todas las marcas y modelos: Volkswagen, BMW, Mercedes, Seat, Ford, Renault, Toyota, Hyundai y muchas más. Tanto vehículos de gasolina como diésel e híbridos.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- RESERVA -->
+<section id="reserva" class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">Cita Online</div>
+      <h2 class="sec-title">Reserva Tu <span>Cita</span></h2>
+      <p class="sec-sub">Rellena el formulario y te confirmamos en menos de 15 minutos</p>
+    </div>
+    <div class="form-wrap">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Nombre completo</label>
+          <input type="text" placeholder="Juan García">
+        </div>
+        <div class="form-group">
+          <label>Teléfono</label>
+          <input type="tel" placeholder="+34 600 000 000">
+        </div>
+        <div class="form-group">
+          <label>Vehículo</label>
+          <input type="text" placeholder="Marca, modelo, año">
+        </div>
+        <div class="form-group">
+          <label>Fecha preferida</label>
+          <input type="date">
+        </div>
+      </div>
+      <div class="form-group" style="margin-bottom:16px">
+        <label>Servicio</label>
+        <select>
+          <option value="">Selecciona un servicio</option>
+          <option>Cambio de Aceite</option>
+          <option>Diagnóstico Electrónico</option>
+          <option>Frenos</option>
+          <option>Neumáticos</option>
+          <option>Aire Acondicionado</option>
+          <option>Baterías</option>
+          <option>Embrague</option>
+          <option>ITV Pre-Revisión</option>
+          <option>Otro</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin-bottom:16px">
+        <label>Descripción del problema (opcional)</label>
+        <textarea rows="3" placeholder="Describe brevemente el problema o consulta..." style="resize:vertical"></textarea>
+      </div>
+      <button class="btn-submit">🗓 Confirmar Reserva</button>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACTO -->
+<section id="contacto" class="section light">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">Encuéntranos</div>
+      <h2 class="sec-title">Contacto y <span>Ubicación</span></h2>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-info">
+          <div class="ci-item">
+            <div class="ci-ico">📞</div>
+            <div><div class="ci-label">Teléfono</div><div class="ci-val"><a href="tel:+34600000000">+34 600 000 000</a></div></div>
+          </div>
+          <div class="ci-item">
+            <div class="ci-ico">💬</div>
+            <div><div class="ci-label">WhatsApp</div><div class="ci-val"><a href="https://wa.me/34600000000" target="_blank">Escribir por WhatsApp</a></div></div>
+          </div>
+          <div class="ci-item">
+            <div class="ci-ico">📍</div>
+            <div><div class="ci-label">Dirección</div><div class="ci-val">Calle Mecánica 12, 28001 Madrid</div></div>
+          </div>
+          <div class="ci-item">
+            <div class="ci-ico">✉️</div>
+            <div><div class="ci-label">Email</div><div class="ci-val"><a href="mailto:info@autopro.es">info@autopro.es</a></div></div>
+          </div>
+        </div>
+        <div class="horario-box">
+          <div class="horario-title">🕐 Horario del Taller</div>
+          <div class="horario-row"><span class="day">Lunes – Viernes</span><span class="hours">08:00 – 20:00</span></div>
+          <div class="horario-row"><span class="day">Sábado</span><span class="hours">09:00 – 15:00</span></div>
+          <div class="horario-row closed"><span class="day">Domingo</span><span class="hours">Cerrado</span></div>
+        </div>
+      </div>
+      <div class="map-box">
+        <span>📍</span>
+        <div>Calle Mecánica 12, Madrid</div>
+        <a href="https://maps.google.com" target="_blank" style="color:#E11D48;font-weight:700;font-size:14px;text-decoration:none">Ver en Google Maps →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">AUTO<span>PRO</span></div>
+        <div class="footer-desc">Taller mecánico profesional con más de 12 años de experiencia. Mecánicos certificados, precios transparentes y garantía en todos los servicios.</div>
+        <div class="footer-social">
+          <a href="#" class="soc-btn">📘</a>
+          <a href="#" class="soc-btn">📸</a>
+          <a href="#" class="soc-btn">▶️</a>
+          <a href="https://wa.me/34600000000" class="soc-btn">💬</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Servicios</div>
+        <ul class="footer-links">
+          <li><a href="#servicios">Cambio de Aceite</a></li>
+          <li><a href="#servicios">Diagnóstico</a></li>
+          <li><a href="#servicios">Frenos</a></li>
+          <li><a href="#servicios">Neumáticos</a></li>
+          <li><a href="#servicios">ITV Pre-Revisión</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Empresa</div>
+        <ul class="footer-links">
+          <li><a href="#porque">Quiénes Somos</a></li>
+          <li><a href="#proceso">Cómo Trabajamos</a></li>
+          <li><a href="#galeria">Galería</a></li>
+          <li><a href="#opiniones">Opiniones</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contacto</div>
+        <ul class="footer-links">
+          <li><a href="tel:+34600000000">+34 600 000 000</a></li>
+          <li><a href="https://wa.me/34600000000">WhatsApp</a></li>
+          <li><a href="#reserva">Reservar Cita</a></li>
+          <li><a href="#contacto">Ubicación</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 AutoPro Taller Mecánico · Todos los derechos reservados · <a href="/login" style="color:rgba(225,29,72,0.6);text-decoration:none">Área Privada</a></span>
+      <span>Diseñado con ❤️ para los mejores mecánicos</span>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<div class="wa-float">
+  <div class="wa-tooltip">¿Necesitas ayuda? 💬</div>
+  <a href="https://wa.me/34600000000" target="_blank" class="wa-btn">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+</div>
+
+<!-- BACK TO TOP -->
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// FAQ toggle
+function toggleFaq(el){
+  const item = el.parentElement;
+  const all = document.querySelectorAll('.faq-item');
+  all.forEach(i=>{ if(i!==item) i.classList.remove('open') });
+  item.classList.toggle('open');
+}
+
+// Back to top
+window.addEventListener('scroll',()=>{
+  document.getElementById('backTop').classList.toggle('show', window.scrollY > 400);
+});
+
+// Smooth scroll for nav links
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t = document.querySelector(a.getAttribute('href'));
+    if(t){ e.preventDefault(); t.scrollIntoView({behavior:'smooth'}); }
+  });
+});
+</script>
+</body>
+</html>

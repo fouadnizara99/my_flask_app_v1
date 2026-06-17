@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>MECANICA     /  Garage</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+   
+
+
+<header>
+    <img src="{{ url_for('static', filename='img/logo.png') }}" class="logo">
+    <h1>MECÁNICA / Taller – Gestión</h1>
+    <a href="/logout" class="logout">Cerrar sesión</a>
+</header>
+
+
+ </body>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>factures</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/lavage.css') }}">
+<script defer src="{{ url_for('static', filename='js/lavage.js') }}"></script>
+</head>
+
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+    <div class="logo">         <br><small>      </small><div>
+    <nav>
+        <a><a href="{{ url_for('home') }}" class="home-btn"> Panel</a>
+        <a><a href="{{ url_for('mecanique') }}" class="home-btn"> Mecánica</a>
+        <a><a href="{{ url_for('lavage') }}" class="home-btn"> Lavado</a>
+        <a><a href="{{ url_for('magasin') }}" class="home-btn">Tienda</a>
+        <a class="active"><a href="{{ url_for('analytique') }}" class="home-btn"> Analítica</a>
+        <a><a href="{{ url_for('factures') }}" class="home-btn"> Facturación</a>
+    </nav>
+</aside>
+
+
+<!-- MAIN -->
+<main><header>
+    <h1>Analítica y gráficas</h1>
+    <button class="save">💾   Guardar </button>
+    </header>
+    <h2>Base de datos de facturas</h2>
+
+<div class="db-box">
+
+  <div class="form-db">
+    <input type="date" id="date">
+    <input type="text" id="numero" placeholder="N° Facture">
+    <select id="service">
+      <option>Mecánica</option>
+      <option>Lavado</option>
+      <option>Tienda</option>
+    </select>
+    <input type="number" id="montant" placeholder="Importe €">
+    <button onclick="saveFacture()">💾 Guardar</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Fecha</th>
+        <th>N°</th>
+        <th>Servicio</th>
+        <th>Importe</th>
+        <th>Estado</th>
+        <th>Archivo</th>
+      </tr>
+    </thead>
+    <tbody id="db"></tbody>
+  </table>
+
+</div>

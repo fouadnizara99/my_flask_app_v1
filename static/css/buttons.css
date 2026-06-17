@@ -1,0 +1,137 @@
+/* STYLES GLOBAUX POUR LES BOUTONS */
+button, .btn, .add, .save, .gen, .btn-add, .btn-view, .btn-print, .btn-save, .btn-cancel, .btn-close {
+    padding: 12px 24px !important;
+    border: none !important;
+    border-radius: 8px !important;
+    font-size: 16px !important;
+    font-weight: bold !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1) !important;
+    text-decoration: none !important;
+    display: inline-block !important;
+}
+
+/* Boutons principaux - Vert */
+.save, .btn-save, .add, .btn-add, .gen {
+    background: #27ae60 !important;
+    color: white !important;
+}
+
+.save:hover, .btn-save:hover, .add:hover, .btn-add:hover, .gen:hover {
+    background: #229954 !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 12px rgba(39,174,96,0.3) !important;
+}
+
+/* Boutons Imprimer - Bleu */
+.btn-print {
+    background: #3498db !important;
+    color: white !important;
+}
+
+.btn-print:hover {
+    background: #2980b9 !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 12px rgba(52,152,219,0.3) !important;
+}
+
+/* Boutons Voir/Visualiser - Bleu clair */
+.btn-view {
+    background: #3498db !important;
+    color: white !important;
+    padding: 8px 16px !important;
+}
+
+.btn-view:hover {
+    background: #2980b9 !important;
+    transform: scale(1.05) !important;
+}
+
+/* Boutons Annuler/Retour - Gris */
+.btn-cancel, .btn-close {
+    background: #95a5a6 !important;
+    color: white !important;
+}
+
+.btn-cancel:hover, .btn-close:hover {
+    background: #7f8c8d !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 12px rgba(149,165,166,0.3) !important;
+}
+
+/* Boutons Supprimer - Rouge */
+button:contains('❌'), .delete, .btn-delete {
+    background: #e74c3c !important;
+    color: white !important;
+    padding: 6px 12px !important;
+    font-size: 14px !important;
+}
+
+button:contains('❌'):hover {
+    background: #c0392b !important;
+    transform: scale(1.1) !important;
+}
+
+/* Boutons dans les headers */
+header button, header .save {
+    margin-left: 10px;
+    min-width: 140px;
+}
+
+/* Boutons de navigation */
+.logout {
+    background: #e84118 !important;
+    color: white !important;
+    padding: 10px 20px !important;
+    border-radius: 8px !important;
+    text-decoration: none !important;
+    font-weight: bold !important;
+    transition: all 0.3s ease !important;
+}
+
+.logout:hover {
+    background: #c23616 !important;
+    transform: translateY(-2px) !important;
+}
+
+/* Boutons dans les tables */
+table button {
+    min-width: 80px;
+    padding: 8px 16px !important;
+    margin: 2px;
+}
+
+/* Boutons désactivés */
+button:disabled, .btn:disabled {
+    background: #bdc3c7 !important;
+    cursor: not-allowed !important;
+    opacity: 0.6;
+}
+
+button:disabled:hover, .btn:disabled:hover {
+    transform: none !important;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1) !important;
+}
+
+/* Animation au clic */
+button:active, .btn:active {
+    transform: translateY(1px) !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1) !important;
+}
+
+/* Groupe de boutons */
+.actions, .btn-group {
+    display: flex;
+    gap: 12px;
+    margin: 15px 0;
+    flex-wrap: wrap;
+}
+
+/* Boutons pleine largeur sur mobile */
+@media (max-width: 768px) {
+    button, .btn {
+        width: 100% !important;
+        margin-bottom: 10px;
+    }
+}
