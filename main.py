@@ -743,146 +743,17 @@ def check_trial(max_days: int = 7) -> bool:
 # =========================
 # LANCEMENT
 # =========================
-import webview
+import webbrowser
 import threading
 
-invoice_windows = []
-
-class Api:
-    def open_invoice_window(self, url):
-        window = webview.create_window('Facture', f'http://127.0.0.1:5000{url}', width=1000, height=800, js_api=InvoiceApi())
-        invoice_windows.append(window)
-        return True
-    
-    def close_window(self):
-        if invoice_windows:
-            window = invoice_windows.pop()
-            window.destroy()
-        return True
-
-class InvoiceApi:
-    def close_window(self):
-        if invoice_windows:
-            window = invoice_windows[-1]
-            window.destroy()
-            invoice_windows.remove(window)
-        return True
-
-def start_flask():
-    app.run(debug=False, port=5000)
-
 if __name__ == "__main__":
-    print(f"Base de données: {DB_NAME}")
     init_db()
 
-    if not check_trial(7):
-        print("Periodo de prueba finalizado")
-        try:
-            import tkinter as tk
-            from tkinter import messagebox
-            root = tk.Tk()
-            root.withdraw()
-            messagebox.showerror(
-                "Licencia requerida",
-                "El periodo de prueba ha finalizado.\nContacte con nosotros para activar su licencia."
-            )
-        except Exception:
-            pass
-        sys.exit(0)
+    # === AJOUTER CETTE PARTIE JUSTE AVANT app.run() ===
+    def open_browser():
+        webbrowser.open("http://127.0.0.1:5000")  # URL de ton app Flask
 
-    flask_thread = threading.Thread(target=start_flask, daemon=True)
-    flask_thread.start()
+    # Timer pour laisser Flask démarrer avant d’ouvrir le navigateur
+    threading.Timer(1.0, open_browser).start()
 
-    def on_closing():
-        import tkinter as tk
-
-        result = [False]
-
-        def confirmar():
-            result[0] = True
-            dialog.destroy()
-
-        def cancelar():
-            result[0] = False
-            dialog.destroy()
-
-        def on_enter_si(e):   btn_si.config(bg="#c0392b")
-        def on_leave_si(e):   btn_si.config(bg="#e74c3c")
-        def on_enter_no(e):   btn_no.config(bg="#34495e")
-        def on_leave_no(e):   btn_no.config(bg="#2c3e50")
-
-        dialog = tk.Tk()
-        dialog.title("")
-        dialog.resizable(False, False)
-        dialog.attributes('-topmost', True)
-        dialog.overrideredirect(True)
-
-        w, h = 440, 240
-        sw = dialog.winfo_screenwidth()
-        sh = dialog.winfo_screenheight()
-        dialog.geometry(f"{w}x{h}+{(sw-w)//2}+{(sh-h)//2}")
-        dialog.configure(bg="#1e272e")
-
-        tk.Frame(dialog, bg="#e74c3c", height=4).pack(fill="x")
-
-        tk.Frame(dialog, bg="#1e272e", height=10).pack()
-
-        tk.Label(
-            dialog, text="✕",
-            font=("Segoe UI", 36, "bold"),
-            bg="#1e272e", fg="#e74c3c"
-        ).pack()
-
-        tk.Label(
-            dialog, text="¿Cerrar la aplicación?",
-            font=("Segoe UI", 15, "bold"),
-            bg="#1e272e", fg="#ffffff"
-        ).pack(pady=(8, 2))
-
-        tk.Label(
-            dialog,
-            text="Los datos guardados no se perderán.",
-            font=("Segoe UI", 10),
-            bg="#1e272e", fg="#7f8c8d"
-        ).pack()
-
-        tk.Frame(dialog, bg="#1e272e", height=20).pack()
-
-        btn_frame = tk.Frame(dialog, bg="#1e272e")
-        btn_frame.pack()
-
-        btn_si = tk.Button(
-            btn_frame, text="Sí, cerrar",
-            font=("Segoe UI", 11, "bold"),
-            bg="#e74c3c", fg="white",
-            activebackground="#c0392b", activeforeground="white",
-            relief="flat", cursor="hand2",
-            width=12, height=1,
-            command=confirmar
-        )
-        btn_si.pack(side="left", padx=12, ipady=6)
-        btn_si.bind("<Enter>", on_enter_si)
-        btn_si.bind("<Leave>", on_leave_si)
-
-        btn_no = tk.Button(
-            btn_frame, text="Cancelar",
-            font=("Segoe UI", 11, "bold"),
-            bg="#2c3e50", fg="white",
-            activebackground="#34495e", activeforeground="white",
-            relief="flat", cursor="hand2",
-            width=12, height=1,
-            command=cancelar
-        )
-        btn_no.pack(side="left", padx=12, ipady=6)
-        btn_no.bind("<Enter>", on_enter_no)
-        btn_no.bind("<Leave>", on_leave_no)
-
-        dialog.bind("<Escape>", lambda e: cancelar())
-        dialog.bind("<Return>", lambda e: confirmar())
-        dialog.mainloop()
-        return result[0]
-
-    api = Api()
-    main_window = webview.create_window('Garage Management', 'http://127.0.0.1:5000', width=1280, height=800, js_api=api)
-    main_window.events.closing += on_closing
-    webview.start()
+    app.run(debug=True)
