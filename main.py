@@ -746,14 +746,12 @@ def check_trial(max_days: int = 7) -> bool:
 import webbrowser
 import threading
 
+import os
+
 if __name__ == "__main__":
     init_db()
-
-    # === AJOUTER CETTE PARTIE JUSTE AVANT app.run() ===
-    def open_browser():
-        webbrowser.open("http://127.0.0.1:5000")  # URL de ton app Flask
-
-    # Timer pour laisser Flask démarrer avant d’ouvrir le navigateur
-    threading.Timer(1.0, open_browser).start()
-
-    app.run(debug=True)
+    app.run(
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", 10000)),
+        debug=False
+    )
